@@ -1,0 +1,8 @@
+build/
+DerivedData/
+ios_xcode/Pods/
+ios_xcode/build/
+*.ipa
+*.xcuserstate
+*.xcuserdata
+.DS_Store
