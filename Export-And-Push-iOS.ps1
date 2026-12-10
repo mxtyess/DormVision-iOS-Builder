@@ -22,10 +22,26 @@ if (Test-Path (Join-Path $UnityProject "Temp\UnityLockfile")) {
 $logFile = Join-Path $UnityProject "Logs\ios_xcode_export.log"
 New-Item -ItemType Directory -Force -Path (Split-Path $logFile) | Out-Null
 
-Write-Host "[1/3] 正在调用 Unity 导出 iOS Xcode 工程..." -ForegroundColor Cyan
+Write-Host "[1/3] 正在配置 iOS ARKit 环境并调用 Unity (-buildTarget iOS) 导出 Xcode 工程..." -ForegroundColor Cyan
+$cfgLog = Join-Path $UnityProject "Logs\ios_configure.log"
+$cfgProc = Start-Process -FilePath $UnityExe -ArgumentList @(
+    "-batchmode",
+    "-nographics",
+    "-buildTarget", "iOS",
+    "-projectPath", "`"$UnityProject`"",
+    "-executeMethod", "RealityScanner.EditorTools.Act01IosBuilder.ConfigureIos",
+    "-quit",
+    "-logFile", "`"$cfgLog`""
+) -Wait -PassThru
+
+if ($cfgProc.ExitCode -ne 0) {
+    Write-Error "Unity iOS 配置失败 (ExitCode=$($cfgProc.ExitCode))，请检查日志：$cfgLog"
+}
+
 $proc = Start-Process -FilePath $UnityExe -ArgumentList @(
     "-batchmode",
     "-nographics",
+    "-buildTarget", "iOS",
     "-projectPath", "`"$UnityProject`"",
     "-executeMethod", "RealityScanner.EditorTools.Act01IosBuilder.ExportXcodeProject",
     "-quit",
@@ -53,6 +69,8 @@ Set-Location $PSScriptRoot
 git lfs install
 git add -A
 git commit -m $CommitMessage
+if ($LASTEXITCODE -ne 0) { Write-Error "git commit 失败 (ExitCode=$LASTEXITCODE)" }
 git push origin main
+if ($LASTEXITCODE -ne 0) { Write-Error "git push 失败 (ExitCode=$LASTEXITCODE)" }
 
 Write-Host "完成！请前往 GitHub Actions 查看 Build iOS Unsigned IPA 运行进度并下载 DormVision_iOS_unsigned.ipa。" -ForegroundColor Green
