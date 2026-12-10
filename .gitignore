@@ -2,7 +2,7 @@
 /DerivedData/
 /ios_xcode/Pods/
 /ios_xcode/build/
-/ios_xcode/Frameworks/
+/ios_xcode/Frameworks/onnxruntime.framework/
 *.ipa
 *.xcuserstate
 *.xcuserdata
