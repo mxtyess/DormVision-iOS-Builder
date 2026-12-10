@@ -370,6 +370,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Application_CanStreamedLevelBeLoaded();
 		Register_UnityEngine_Application_CanStreamedLevelBeLoaded();
 
+		//System.Boolean UnityEngine.Application::HasUserAuthorization(UnityEngine.UserAuthorization)
+		void Register_UnityEngine_Application_HasUserAuthorization();
+		Register_UnityEngine_Application_HasUserAuthorization();
+
 		//System.Boolean UnityEngine.Application::get_isBatchMode()
 		void Register_UnityEngine_Application_get_isBatchMode();
 		Register_UnityEngine_Application_get_isBatchMode();
@@ -421,6 +425,10 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.Application::set_targetFrameRate(System.Int32)
 		void Register_UnityEngine_Application_set_targetFrameRate();
 		Register_UnityEngine_Application_set_targetFrameRate();
+
+		//UnityEngine.AsyncOperation UnityEngine.Application::RequestUserAuthorization(UnityEngine.UserAuthorization)
+		void Register_UnityEngine_Application_RequestUserAuthorization();
+		Register_UnityEngine_Application_RequestUserAuthorization();
 
 		//UnityEngine.RuntimePlatform UnityEngine.Application::get_platform()
 		void Register_UnityEngine_Application_get_platform();
@@ -4917,14 +4925,6 @@ void RegisterAllStrippedInternalCalls()
 		//System.Boolean UnityEngine.SystemInfo::IsFormatSupported(UnityEngine.Experimental.Rendering.GraphicsFormat,UnityEngine.Experimental.Rendering.FormatUsage)
 		void Register_UnityEngine_SystemInfo_IsFormatSupported();
 		Register_UnityEngine_SystemInfo_IsFormatSupported();
-
-		//System.Boolean UnityEngine.SystemInfo::IsGyroAvailable()
-		void Register_UnityEngine_SystemInfo_IsGyroAvailable();
-		Register_UnityEngine_SystemInfo_IsGyroAvailable();
-
-		//System.Boolean UnityEngine.SystemInfo::SupportsAccelerometer()
-		void Register_UnityEngine_SystemInfo_SupportsAccelerometer();
-		Register_UnityEngine_SystemInfo_SupportsAccelerometer();
 
 		//System.Boolean UnityEngine.SystemInfo::SupportsComputeShaders()
 		void Register_UnityEngine_SystemInfo_SupportsComputeShaders();

@@ -160,12 +160,18 @@ extern void LidarMeshController_get_TotalVertexCount_m59EF937E52FC2AA7AA82190D11
 extern void LidarMeshController_set_TotalVertexCount_m2415038C7C20D60CE5D20482A8BEE84F448C63C9 (void);
 extern void LidarMeshController_get_TotalTriangleCount_m8E8DA4C54887022D640DD9168B81DC2C692C5BDE (void);
 extern void LidarMeshController_set_TotalTriangleCount_m574FD526600C297DBAA1E1FCD2FFFDB905664387 (void);
+extern void LidarMeshController_add_MeshStatsChanged_m70556D674AE5FE76E7053839202BE2FA130146FC (void);
+extern void LidarMeshController_remove_MeshStatsChanged_m51959C729D49259DAD1AB56FEBCE34FDD0553000 (void);
 extern void LidarMeshController_Awake_m57C4C386E7A49CD03567AD1972D60B314C94F54D (void);
 extern void LidarMeshController_OnEnable_m9F9702E1F91A312CA1B3491756EE44A9CA6BD3F6 (void);
 extern void LidarMeshController_OnDisable_mD138163CECEDE8DC39AC816CBB75C98EBE0F6B90 (void);
+extern void LidarMeshController_OnDestroy_m88FF053D70249972D9E35B96ED267F0F83AEDCD4 (void);
 extern void LidarMeshController_BeginCollection_m98034362861D12CD319DA9337FA49CE7308B818E (void);
 extern void LidarMeshController_EndCollection_m44A9075D6E14ACF034F8482D5FB9EE68D83DDE31 (void);
+extern void LidarMeshController_SetLiveVisualVisible_m4A8F4EB2146F39EA4EB6DE7A5F7FC7E1C33377C8 (void);
+extern void LidarMeshController_ClearSnapshots_mF85A242C9F7EC9AB5F4ED0C97FE90ECE359BC9AF (void);
 extern void LidarMeshController_CollectChunks_m0C7768854F1C1C5119BDA40F8AA2CF65BDB63C7D (void);
+extern void LidarMeshController_ResolveSnapshotMesh_m1A6C5DC53F8BDCE2BFDDB8CBB87E347E09C25CEB (void);
 extern void LidarMeshController_HandleMeshesChanged_mD1AABAE3D0AE6E0DFA691431421EAA7A659CC757 (void);
 extern void LidarMeshController_RefreshStats_mE8F509D76639BEB9E691426D5DC3F3365B04F1D5 (void);
 extern void LidarMeshController__ctor_m97607D28FBCB4E2FA0741003026E3B759DD29D1E (void);
@@ -227,7 +233,7 @@ extern void ScanFlowController_StartSampling_m38FFCCE2DFF724750A39B0FF77E6F2FF20
 extern void ScanFlowController_UpdateSampling_m64239D4C61BAC00D0DB2EB1B422569989B2045CB (void);
 extern void ScanFlowController_ResolveSamplingGuide_m030276EE7495F629C039E1004B544CA6B7E11338 (void);
 extern void ScanFlowController_FreezeSamplingAndAnalyze_m2A340F6297CA4F9CBA3A4BB92F753158D5373BAB (void);
-extern void ScanFlowController_BuildScanResult_mCF94CA01B7489801468090D6C056B07A06096111 (void);
+extern void ScanFlowController_BuildScanResult_mAC2AFC001E4C4D19EAFFA2E5122CFEF0FF1489EF (void);
 extern void ScanFlowController_SaveResultAsync_mC883BCE53A39A42CC21DDCEA5B62DB51738D6AC4 (void);
 extern void ScanFlowController_OnSelfCheckReported_m60346BC26AF485AF15D85746BAC23DDEA59E18E9 (void);
 extern void ScanFlowController_OnTrackingLevelChanged_m02496243D62AF7C8DAF72E2D66D932B5F6CB98A4 (void);
@@ -366,6 +372,10 @@ extern void SpatialMapBuilder_get_GeneratedUnknownZoneCount_m6B63B6A197334EE5BC3
 extern void SpatialMapBuilder_set_GeneratedUnknownZoneCount_m34AC704B0ABB28865632FEB9AA308C738AEF6532 (void);
 extern void SpatialMapBuilder_get_GeneratedFeaturePointCount_mC4D72F38E7CBEF9D41128ADD228D1AAC5984F2C7 (void);
 extern void SpatialMapBuilder_set_GeneratedFeaturePointCount_m6E98D20D965C31749C283ECCC3EF0E01293C44C3 (void);
+extern void SpatialMapBuilder_get_GeneratedMeshChunkCount_m02207FE1C005E6191A7843C493F29D22F70254DA (void);
+extern void SpatialMapBuilder_set_GeneratedMeshChunkCount_m68B0624E3099B750CB8223080CEE450F9E886091 (void);
+extern void SpatialMapBuilder_get_GeneratedMeshTriangleCount_m1B61472D731B21EB6E03B446BEF94B88AA4BA750 (void);
+extern void SpatialMapBuilder_set_GeneratedMeshTriangleCount_mED74ECBFD24E078FE58F10E09D20C4333ECEE3EF (void);
 extern void SpatialMapBuilder_get_AppliedFitScale_mE5C0C52E5A0B60E6DF64B1803C7FA399644EF8C2 (void);
 extern void SpatialMapBuilder_set_AppliedFitScale_m300E5C6352993F518EE2FD92E2C3EF6A94B225C5 (void);
 extern void SpatialMapBuilder_Awake_m7389DEA6ACE8E1FD7F47F72ADEA620514453A191 (void);
@@ -380,7 +390,8 @@ extern void SpatialMapBuilder_ClearGenerated_m2C6853A82AC861F8377616CB3473B9D46A
 extern void SpatialMapBuilder_DestroyAsset_mEE6B7DD0A1364CE790AB69FBBF9D6C95C2413E31 (void);
 extern void SpatialMapBuilder_ApplyContainerTransform_mF702D58F0C01C7DE1B75FC117291502810AE79F0 (void);
 extern void SpatialMapBuilder_EnsureCameraFraming_m1B075518DFEFAB0AD83768C5A3C7E9C62DF8339B (void);
-extern void SpatialMapBuilder_ComputeContentBounds_mFBAE21DEF317DB8AC55EFB9CAED9FF495C2C36F1 (void);
+extern void SpatialMapBuilder_ResolveMeshChunks_m75F5C390EBC148DAD7895B7422A1EE48C44043EF (void);
+extern void SpatialMapBuilder_ComputeContentBounds_m8F1DB7E130F93CCF7454539CE6C0F7DFEB0C0D3F (void);
 extern void SpatialMapBuilder_Encapsulate_m4E2A67A80B79FA5A98A6A14B29F5947B10A91C5C (void);
 extern void SpatialMapBuilder_BuildPlanes_m15C2A525FF9508ADB306C5F979ACFF02A2B8CCBB (void);
 extern void SpatialMapBuilder_BuildPlaneVertices_m57D4C4422A4607A6491242245B38EBBFD0F6131D (void);
@@ -396,7 +407,9 @@ extern void SpatialMapBuilder_BuildAnchorPins_mC71498858DCFC10E40DB33549BA35362D
 extern void SpatialMapBuilder_BuildUnknownZones_m68DC7E86951C928C8DBE556C3BFDCF47134B13AD (void);
 extern void SpatialMapBuilder_BuildUnknownZoneCorners_m05EF942547D50EF71B3A10919C8D5440DB43B981 (void);
 extern void SpatialMapBuilder_BuildFeaturePointCloud_mFBAE82BDEB2539F4CE12BF175D908B3F329E7CBB (void);
-extern void SpatialMapBuilder_OverlayReconstructedMeshes_m33C2887737A8D3A3B952A4783EF5212C3B16910B (void);
+extern void SpatialMapBuilder_OverlayReconstructedMeshes_mC45FC99051F19A73B0FD83FB7D22A71CE75FD072 (void);
+extern void SpatialMapBuilder_BuildWireframeMesh_m01EF28A10B7901F5E2B481E59645F2E04ECB65BA (void);
+extern void SpatialMapBuilder_AddEdgeIfUnique_m21C2A66FD865977C175370774D138F1F8A975E27 (void);
 extern void SpatialMapBuilder_Spawn_m1746A43AE5DF1D36D77E8E56AEB88ACCF73225AC (void);
 extern void SpatialMapBuilder_ApplyHologramLayer_m1D920CAF74F3CC2FBEB8A8E32518E8AFA424D7C3 (void);
 extern void SpatialMapBuilder__ctor_m46C35F06F6D7B6A0936A04F2CA10BE111F6EC73E (void);
@@ -545,7 +558,7 @@ extern void ScreenScanMeshController_UpdateTelemetry_m0F7BCE0623B3E3B311E2922708
 extern void ScreenScanMeshController_UpdateParallax_mAC4C22A96E5C6D13B9542E18F41ADE6E1F3D963D (void);
 extern void ScreenScanMeshController__ctor_m810DF3FDBB01A511F047401291F7A4CDCFB44E4E (void);
 extern void ScreenScanMeshController__cctor_m26E339A29B9E33992FA9FDAF1FCE9CEB761AB8C6 (void);
-static Il2CppMethodPointer s_methodPointers[540] = 
+static Il2CppMethodPointer s_methodPointers[553] = 
 {
 	UnitySourceGeneratedAssemblyMonoScriptTypes_v1_Get_mBEB95BEB954BB63E9710BBC7AD5E78C4CB0A0033,
 	UnitySourceGeneratedAssemblyMonoScriptTypes_v1__ctor_mE70FB23ACC1EA12ABC948AA22C2E78B2D0AA39B1,
@@ -702,12 +715,18 @@ static Il2CppMethodPointer s_methodPointers[540] =
 	LidarMeshController_set_TotalVertexCount_m2415038C7C20D60CE5D20482A8BEE84F448C63C9,
 	LidarMeshController_get_TotalTriangleCount_m8E8DA4C54887022D640DD9168B81DC2C692C5BDE,
 	LidarMeshController_set_TotalTriangleCount_m574FD526600C297DBAA1E1FCD2FFFDB905664387,
+	LidarMeshController_add_MeshStatsChanged_m70556D674AE5FE76E7053839202BE2FA130146FC,
+	LidarMeshController_remove_MeshStatsChanged_m51959C729D49259DAD1AB56FEBCE34FDD0553000,
 	LidarMeshController_Awake_m57C4C386E7A49CD03567AD1972D60B314C94F54D,
 	LidarMeshController_OnEnable_m9F9702E1F91A312CA1B3491756EE44A9CA6BD3F6,
 	LidarMeshController_OnDisable_mD138163CECEDE8DC39AC816CBB75C98EBE0F6B90,
+	LidarMeshController_OnDestroy_m88FF053D70249972D9E35B96ED267F0F83AEDCD4,
 	LidarMeshController_BeginCollection_m98034362861D12CD319DA9337FA49CE7308B818E,
 	LidarMeshController_EndCollection_m44A9075D6E14ACF034F8482D5FB9EE68D83DDE31,
+	LidarMeshController_SetLiveVisualVisible_m4A8F4EB2146F39EA4EB6DE7A5F7FC7E1C33377C8,
+	LidarMeshController_ClearSnapshots_mF85A242C9F7EC9AB5F4ED0C97FE90ECE359BC9AF,
 	LidarMeshController_CollectChunks_m0C7768854F1C1C5119BDA40F8AA2CF65BDB63C7D,
+	LidarMeshController_ResolveSnapshotMesh_m1A6C5DC53F8BDCE2BFDDB8CBB87E347E09C25CEB,
 	LidarMeshController_HandleMeshesChanged_mD1AABAE3D0AE6E0DFA691431421EAA7A659CC757,
 	LidarMeshController_RefreshStats_mE8F509D76639BEB9E691426D5DC3F3365B04F1D5,
 	LidarMeshController__ctor_m97607D28FBCB4E2FA0741003026E3B759DD29D1E,
@@ -769,7 +788,7 @@ static Il2CppMethodPointer s_methodPointers[540] =
 	ScanFlowController_UpdateSampling_m64239D4C61BAC00D0DB2EB1B422569989B2045CB,
 	ScanFlowController_ResolveSamplingGuide_m030276EE7495F629C039E1004B544CA6B7E11338,
 	ScanFlowController_FreezeSamplingAndAnalyze_m2A340F6297CA4F9CBA3A4BB92F753158D5373BAB,
-	ScanFlowController_BuildScanResult_mCF94CA01B7489801468090D6C056B07A06096111,
+	ScanFlowController_BuildScanResult_mAC2AFC001E4C4D19EAFFA2E5122CFEF0FF1489EF,
 	ScanFlowController_SaveResultAsync_mC883BCE53A39A42CC21DDCEA5B62DB51738D6AC4,
 	ScanFlowController_OnSelfCheckReported_m60346BC26AF485AF15D85746BAC23DDEA59E18E9,
 	ScanFlowController_OnTrackingLevelChanged_m02496243D62AF7C8DAF72E2D66D932B5F6CB98A4,
@@ -908,6 +927,10 @@ static Il2CppMethodPointer s_methodPointers[540] =
 	SpatialMapBuilder_set_GeneratedUnknownZoneCount_m34AC704B0ABB28865632FEB9AA308C738AEF6532,
 	SpatialMapBuilder_get_GeneratedFeaturePointCount_mC4D72F38E7CBEF9D41128ADD228D1AAC5984F2C7,
 	SpatialMapBuilder_set_GeneratedFeaturePointCount_m6E98D20D965C31749C283ECCC3EF0E01293C44C3,
+	SpatialMapBuilder_get_GeneratedMeshChunkCount_m02207FE1C005E6191A7843C493F29D22F70254DA,
+	SpatialMapBuilder_set_GeneratedMeshChunkCount_m68B0624E3099B750CB8223080CEE450F9E886091,
+	SpatialMapBuilder_get_GeneratedMeshTriangleCount_m1B61472D731B21EB6E03B446BEF94B88AA4BA750,
+	SpatialMapBuilder_set_GeneratedMeshTriangleCount_mED74ECBFD24E078FE58F10E09D20C4333ECEE3EF,
 	SpatialMapBuilder_get_AppliedFitScale_mE5C0C52E5A0B60E6DF64B1803C7FA399644EF8C2,
 	SpatialMapBuilder_set_AppliedFitScale_m300E5C6352993F518EE2FD92E2C3EF6A94B225C5,
 	SpatialMapBuilder_Awake_m7389DEA6ACE8E1FD7F47F72ADEA620514453A191,
@@ -922,7 +945,8 @@ static Il2CppMethodPointer s_methodPointers[540] =
 	SpatialMapBuilder_DestroyAsset_mEE6B7DD0A1364CE790AB69FBBF9D6C95C2413E31,
 	SpatialMapBuilder_ApplyContainerTransform_mF702D58F0C01C7DE1B75FC117291502810AE79F0,
 	SpatialMapBuilder_EnsureCameraFraming_m1B075518DFEFAB0AD83768C5A3C7E9C62DF8339B,
-	SpatialMapBuilder_ComputeContentBounds_mFBAE21DEF317DB8AC55EFB9CAED9FF495C2C36F1,
+	SpatialMapBuilder_ResolveMeshChunks_m75F5C390EBC148DAD7895B7422A1EE48C44043EF,
+	SpatialMapBuilder_ComputeContentBounds_m8F1DB7E130F93CCF7454539CE6C0F7DFEB0C0D3F,
 	SpatialMapBuilder_Encapsulate_m4E2A67A80B79FA5A98A6A14B29F5947B10A91C5C,
 	SpatialMapBuilder_BuildPlanes_m15C2A525FF9508ADB306C5F979ACFF02A2B8CCBB,
 	SpatialMapBuilder_BuildPlaneVertices_m57D4C4422A4607A6491242245B38EBBFD0F6131D,
@@ -938,7 +962,9 @@ static Il2CppMethodPointer s_methodPointers[540] =
 	SpatialMapBuilder_BuildUnknownZones_m68DC7E86951C928C8DBE556C3BFDCF47134B13AD,
 	SpatialMapBuilder_BuildUnknownZoneCorners_m05EF942547D50EF71B3A10919C8D5440DB43B981,
 	SpatialMapBuilder_BuildFeaturePointCloud_mFBAE82BDEB2539F4CE12BF175D908B3F329E7CBB,
-	SpatialMapBuilder_OverlayReconstructedMeshes_m33C2887737A8D3A3B952A4783EF5212C3B16910B,
+	SpatialMapBuilder_OverlayReconstructedMeshes_mC45FC99051F19A73B0FD83FB7D22A71CE75FD072,
+	SpatialMapBuilder_BuildWireframeMesh_m01EF28A10B7901F5E2B481E59645F2E04ECB65BA,
+	SpatialMapBuilder_AddEdgeIfUnique_m21C2A66FD865977C175370774D138F1F8A975E27,
 	SpatialMapBuilder_Spawn_m1746A43AE5DF1D36D77E8E56AEB88ACCF73225AC,
 	SpatialMapBuilder_ApplyHologramLayer_m1D920CAF74F3CC2FBEB8A8E32518E8AFA424D7C3,
 	SpatialMapBuilder__ctor_m46C35F06F6D7B6A0936A04F2CA10BE111F6EC73E,
@@ -1096,10 +1122,10 @@ static Il2CppTokenAdjustorThunkPair s_adjustorThunks[4] =
 {
 	{ 0x0600000C, ScanExceptionSignal__ctor_mD1A4DCF84881354531F9DFE06FF568A011148D54_AdjustorThunk },
 	{ 0x0600000D, SelfCheckReport__ctor_m29A5AEAF5AC813605056D3FD276A8589DFB21CEC_AdjustorThunk },
-	{ 0x0600010F, U3CSaveResultAsyncU3Ed__55_MoveNext_m7B442D23B0784C9B7C0EB2D8B2B3C0E5EB53ADC2_AdjustorThunk },
-	{ 0x06000110, U3CSaveResultAsyncU3Ed__55_SetStateMachine_mB3B97228B256FBF4909DB0AD7F41390D930D2BEF_AdjustorThunk },
+	{ 0x06000115, U3CSaveResultAsyncU3Ed__55_MoveNext_m7B442D23B0784C9B7C0EB2D8B2B3C0E5EB53ADC2_AdjustorThunk },
+	{ 0x06000116, U3CSaveResultAsyncU3Ed__55_SetStateMachine_mB3B97228B256FBF4909DB0AD7F41390D930D2BEF_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[540] = 
+static const int32_t s_InvokerIndices[553] = 
 {
 	15161,
 	9750,
@@ -1256,11 +1282,17 @@ static const int32_t s_InvokerIndices[540] =
 	7623,
 	9537,
 	7623,
+	7672,
+	7672,
 	9750,
 	9750,
 	9750,
 	9750,
 	9750,
+	9750,
+	7529,
+	9750,
+	6764,
 	6764,
 	7494,
 	9750,
@@ -1323,7 +1355,7 @@ static const int32_t s_InvokerIndices[540] =
 	9750,
 	9589,
 	9750,
-	9589,
+	6764,
 	7672,
 	7727,
 	7623,
@@ -1462,6 +1494,10 @@ static const int32_t s_InvokerIndices[540] =
 	7623,
 	9537,
 	7623,
+	9537,
+	7623,
+	9537,
+	7623,
 	9653,
 	7734,
 	9750,
@@ -1476,7 +1512,8 @@ static const int32_t s_InvokerIndices[540] =
 	14849,
 	4293,
 	7734,
-	14160,
+	6764,
+	12606,
 	12324,
 	7672,
 	14528,
@@ -1492,7 +1529,9 @@ static const int32_t s_InvokerIndices[540] =
 	7672,
 	6757,
 	7672,
-	7672,
+	4171,
+	14528,
+	11522,
 	3208,
 	7672,
 	9750,
@@ -1646,7 +1685,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	540,
+	553,
 	s_methodPointers,
 	4,
 	s_adjustorThunks,
