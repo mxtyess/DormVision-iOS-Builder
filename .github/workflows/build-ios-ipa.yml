@@ -52,15 +52,11 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
-            FRAMEWORK_SEARCH_PATHS='$(inherited) $(PROJECT_DIR)/Frameworks' \
-            HEADER_SEARCH_PATHS='$(inherited) $(PROJECT_DIR)/Frameworks/onnxruntime.framework/Headers' \
-            OTHER_LDFLAGS='$(inherited) -framework onnxruntime -lc++' \
-            LD_RUNPATH_SEARCH_PATHS='$(inherited) @executable_path/Frameworks' \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             AD_HOC_CODE_SIGNING_ALLOWED=YES \
-            build | tail -n 120
+            build 2>&1 | tail -n 200
 
       - name: Package unsigned IPA
         if: steps.check_xcode.outputs.exists == 'true'
