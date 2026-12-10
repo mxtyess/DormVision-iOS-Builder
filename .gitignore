@@ -1,7 +1,8 @@
-build/
-DerivedData/
-ios_xcode/Pods/
-ios_xcode/build/
+/build/
+/DerivedData/
+/ios_xcode/Pods/
+/ios_xcode/build/
+/ios_xcode/Frameworks/
 *.ipa
 *.xcuserstate
 *.xcuserdata
