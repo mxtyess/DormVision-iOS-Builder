@@ -24,35 +24,38 @@ jobs:
         run: |
           if [ ! -f "ios_xcode/Unity-iPhone.xcodeproj/project.pbxproj" ]; then
             echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "未检测到 ios_xcode/Unity-iPhone.xcodeproj/project.pbxproj，请先在 Windows Unity 导出 Xcode 工程并运行 Export-And-Push-iOS.ps1。"
+            echo "未检测到 ios_xcode/Unity-iPhone.xcodeproj/project.pbxproj"
           else
             echo "exists=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Install CocoaPods dependencies (onnxruntime-objc)
+      - name: Fetch official ONNX Runtime iOS framework from NuGet
         if: steps.check_xcode.outputs.exists == 'true'
         working-directory: ios_xcode
         run: |
-          if [ -f "Podfile" ]; then
-            pod install --repo-update
-          fi
+          rm -rf Frameworks ort_tmp
+          mkdir -p Frameworks ort_tmp
+          curl -fL "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.20.0/microsoft.ml.onnxruntime.1.20.0.nupkg" -o ort_tmp/ort.nupkg
+          unzip -q -j ort_tmp/ort.nupkg "runtimes/ios/native/onnxruntime.xcframework.zip" -d ort_tmp
+          unzip -q ort_tmp/onnxruntime.xcframework.zip -d ort_tmp
+          cp -R ort_tmp/onnxruntime.xcframework/ios-arm64/onnxruntime.framework Frameworks/
+          rm -rf ort_tmp
+          file Frameworks/onnxruntime.framework/onnxruntime
 
       - name: Build unsigned iOS app (Release, iphoneos)
         if: steps.check_xcode.outputs.exists == 'true'
         working-directory: ios_xcode
         run: |
           set -o pipefail
-          if [ -d "Unity-iPhone.xcworkspace" ]; then
-            TARGET_FLAGS="-workspace Unity-iPhone.xcworkspace"
-          else
-            TARGET_FLAGS="-project Unity-iPhone.xcodeproj"
-          fi
-
-          xcodebuild $TARGET_FLAGS \
+          xcodebuild -project Unity-iPhone.xcodeproj \
             -scheme Unity-iPhone \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
+            FRAMEWORK_SEARCH_PATHS='$(inherited) $(PROJECT_DIR)/Frameworks' \
+            HEADER_SEARCH_PATHS='$(inherited) $(PROJECT_DIR)/Frameworks/onnxruntime.framework/Headers' \
+            OTHER_LDFLAGS='$(inherited) -framework onnxruntime -lc++' \
+            LD_RUNPATH_SEARCH_PATHS='$(inherited) @executable_path/Frameworks' \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
@@ -66,6 +69,10 @@ jobs:
           if [ -z "$APP_PATH" ]; then
             echo "Error: No .app bundle produced"
             exit 1
+          fi
+          if file ios_xcode/Frameworks/onnxruntime.framework/onnxruntime | grep -q "dynamically linked"; then
+            mkdir -p "$APP_PATH/Frameworks"
+            cp -R ios_xcode/Frameworks/onnxruntime.framework "$APP_PATH/Frameworks/"
           fi
           rm -rf Payload DormVision_iOS_unsigned.ipa
           mkdir -p Payload
