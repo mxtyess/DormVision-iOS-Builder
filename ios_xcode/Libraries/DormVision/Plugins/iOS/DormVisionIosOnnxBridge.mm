@@ -1,10 +1,12 @@
 #import <Foundation/Foundation.h>
-#import <onnxruntime_objc/onnxruntime_objc.h>
+#include <onnxruntime/onnxruntime_cxx_api.h>
+#include <onnxruntime/coreml_provider_factory.h>
 #include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -26,10 +28,10 @@ struct DetectionBox {
 };
 
 struct IosOnnxBridgeContext {
-    ORTEnv* env = nil;
-    ORTSession* session = nil;
-    NSString* inputName = nil;
-    NSString* outputName = nil;
+    std::unique_ptr<Ort::Env> env;
+    std::unique_ptr<Ort::Session> session;
+    std::string inputName;
+    std::string outputName;
     std::string backendName = "cpu";
 
     dispatch_queue_t queue = nullptr;
@@ -208,53 +210,40 @@ extern "C" {
 void* DV_OnnxCreate(const char* modelPathUtf8, const char* acceleratorUtf8, int threads) {
     if (!modelPathUtf8) return nullptr;
 
-    @autoreleasepool {
+    try {
         auto* ctx = new IosOnnxBridgeContext();
-        NSError* error = nil;
-        ctx->env = [[ORTEnv alloc] initWithLoggingLevel:ORTLoggingLevelWarning error:&error];
-        if (error || !ctx->env) {
-            NSLog(@"[DormVisionIosOnnx] ORTEnv init failed: %@", error);
-            delete ctx;
-            return nullptr;
-        }
+        ctx->env = std::make_unique<Ort::Env>(ORT_LOGGING_LEVEL_WARNING, "DormVisionIos");
 
-        ORTSessionOptions* opts = [[ORTSessionOptions alloc] init];
-        [opts setGraphOptimizationLevel:ORTGraphOptimizationLevelAll error:&error];
-        [opts setIntraOpNumThreads:std::max(1, threads) error:&error];
+        Ort::SessionOptions opts;
+        opts.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
+        opts.SetIntraOpNumThreads(std::max(1, threads));
 
         std::string accel = acceleratorUtf8 ? acceleratorUtf8 : "auto";
-        bool tryCoreML = (accel != "cpu");
-        if (tryCoreML && ORTIsCoreMLExecutionProviderAvailable()) {
-            ORTCoreMLExecutionProviderOptions* cmOpts = [[ORTCoreMLExecutionProviderOptions alloc] init];
-            NSError* cmErr = nil;
-            if ([opts appendCoreMLExecutionProviderWithOptions:cmOpts error:&cmErr]) {
+        if (accel != "cpu") {
+            uint32_t coremlFlags = COREML_FLAG_CREATE_MLPROGRAM | COREML_FLAG_ONLY_ENABLE_DEVICE_WITH_ANE;
+            OrtStatus* status = OrtSessionOptionsAppendExecutionProvider_CoreML(opts, coremlFlags);
+            if (status == nullptr) {
                 ctx->backendName = "coreml";
             } else {
-                NSLog(@"[DormVisionIosOnnx] CoreML EP fallback to CPU: %@", cmErr);
+                const char* msg = Ort::GetApi().GetErrorMessage(status);
+                NSLog(@"[DormVisionIosOnnx] CoreML EP fallback to CPU: %s", msg ? msg : "unknown");
+                Ort::GetApi().ReleaseStatus(status);
                 ctx->backendName = "cpu";
             }
         }
 
-        NSString* nsPath = [NSString stringWithUTF8String:modelPathUtf8];
-        ctx->session = [[ORTSession alloc] initWithEnv:ctx->env modelPath:nsPath sessionOptions:opts error:&error];
-        if (error || !ctx->session) {
-            NSLog(@"[DormVisionIosOnnx] ORTSession init failed: %@", error);
-            delete ctx;
-            return nullptr;
-        }
+        ctx->session = std::make_unique<Ort::Session>(*ctx->env, modelPathUtf8, opts);
 
-        NSArray<NSString*>* inNames = [ctx->session inputNamesWithError:&error];
-        NSArray<NSString*>* outNames = [ctx->session outputNamesWithError:&error];
-        if (error || inNames.count == 0 || outNames.count == 0) {
-            NSLog(@"[DormVisionIosOnnx] Failed to query model IO names: %@", error);
-            delete ctx;
-            return nullptr;
-        }
-
-        ctx->inputName = inNames[0];
-        ctx->outputName = outNames[0];
+        Ort::AllocatorWithDefaultOptions allocator;
+        auto inName = ctx->session->GetInputNameAllocated(0, allocator);
+        auto outName = ctx->session->GetOutputNameAllocated(0, allocator);
+        ctx->inputName = inName.get() ? inName.get() : "images";
+        ctx->outputName = outName.get() ? outName.get() : "output0";
         ctx->queue = dispatch_queue_create("com.dormvision.ios.ort", DISPATCH_QUEUE_SERIAL);
         return ctx;
+    } catch (const Ort::Exception& e) {
+        NSLog(@"[DormVisionIosOnnx] Init failed: %s", e.what());
+        return nullptr;
     }
 }
 
@@ -292,15 +281,14 @@ bool DV_OnnxSubmitRgba(
     auto frameCopy = std::make_shared<std::vector<uint8_t>>(rgbaBytes, rgbaBytes + byteLen);
 
     dispatch_async(ctx->queue, ^{
-        @autoreleasepool {
-            if (ctx->disposed.load() || !ctx->session) {
-                ctx->busy.store(false);
-                return;
-            }
+        if (ctx->disposed.load() || !ctx->session) {
+            ctx->busy.store(false);
+            return;
+        }
 
+        try {
             CFAbsoluteTime t0 = CFAbsoluteTimeGetCurrent();
-            NSMutableData* inputData = [NSMutableData dataWithLength:3 * kInputSize * kInputSize * sizeof(float)];
-            float* inputPtr = static_cast<float*>(inputData.mutableBytes);
+            std::vector<float> inputData(3 * kInputSize * kInputSize);
 
             float scale = 1.0f, padX = 0.0f, padY = 0.0f;
             int uprightW = width, uprightH = height;
@@ -309,7 +297,7 @@ bool DV_OnnxSubmitRgba(
                 width,
                 height,
                 rotationDeg,
-                inputPtr,
+                inputData.data(),
                 scale,
                 padX,
                 padY,
@@ -317,33 +305,36 @@ bool DV_OnnxSubmitRgba(
                 uprightH);
 
             CFAbsoluteTime t1 = CFAbsoluteTimeGetCurrent();
-            NSError* error = nil;
-            ORTValue* inputVal = [[ORTValue alloc] initWithTensorData:inputData
-                                                          elementType:ORTTensorElementDataTypeFloat
-                                                                shape:@[@1, @3, @(kInputSize), @(kInputSize)]
-                                                                error:&error];
+            std::array<int64_t, 4> inputShape = {1, 3, kInputSize, kInputSize};
+            Ort::MemoryInfo memInfo = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
+            Ort::Value inputTensor = Ort::Value::CreateTensor<float>(
+                memInfo,
+                inputData.data(),
+                inputData.size(),
+                inputShape.data(),
+                inputShape.size());
 
-            NSDictionary<NSString*, ORTValue*>* outputs = nil;
-            if (!error && inputVal) {
-                outputs = [ctx->session runWithInputs:@{ctx->inputName: inputVal}
-                                         outputNames:[NSSet setWithObject:ctx->outputName]
-                                          runOptions:nil
-                                               error:&error];
-            }
+            const char* inputNames[] = {ctx->inputName.c_str()};
+            const char* outputNames[] = {ctx->outputName.c_str()};
+            auto outputs = ctx->session->Run(
+                Ort::RunOptions{nullptr},
+                inputNames,
+                &inputTensor,
+                1,
+                outputNames,
+                1);
 
             CFAbsoluteTime t2 = CFAbsoluteTimeGetCurrent();
             std::vector<DetectionBox> dets;
-            if (!error && outputs && outputs[ctx->outputName]) {
-                ORTValue* outVal = outputs[ctx->outputName];
-                ORTTensorTypeAndShapeInfo* info = [outVal tensorTypeAndShapeInfoWithError:&error];
-                NSData* outData = [outVal tensorDataWithError:&error];
-                if (!error && info && outData && info.shape.count == 3) {
-                    int d1 = info.shape[1].intValue;
-                    int d2 = info.shape[2].intValue;
+            if (!outputs.empty() && outputs[0].IsTensor()) {
+                auto info = outputs[0].GetTensorTypeAndShapeInfo();
+                auto shape = info.GetShape();
+                if (shape.size() == 3) {
+                    const float* outPtr = outputs[0].GetTensorData<float>();
                     dets = DecodeYolo(
-                        static_cast<const float*>(outData.bytes),
-                        d1,
-                        d2,
+                        outPtr,
+                        static_cast<int>(shape[1]),
+                        static_cast<int>(shape[2]),
                         scale,
                         padX,
                         padY,
@@ -379,8 +370,10 @@ bool DV_OnnxSubmitRgba(
                 ctx->pendingPacked = std::move(packed);
                 ctx->hasPending = true;
             }
-            ctx->busy.store(false);
+        } catch (const Ort::Exception& e) {
+            NSLog(@"[DormVisionIosOnnx] Inference failed: %s", e.what());
         }
+        ctx->busy.store(false);
     });
 
     return true;
@@ -405,8 +398,8 @@ void DV_OnnxRelease(void* handle) {
     if (ctx->queue) {
         dispatch_sync(ctx->queue, ^{});
     }
-    ctx->session = nil;
-    ctx->env = nil;
+    ctx->session.reset();
+    ctx->env.reset();
     delete ctx;
 }
 
