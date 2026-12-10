@@ -2,6 +2,7 @@
 #include <onnxruntime/onnxruntime_cxx_api.h>
 #include <onnxruntime/coreml_provider_factory.h>
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <cmath>
 #include <cstdint>
@@ -212,7 +213,7 @@ void* DV_OnnxCreate(const char* modelPathUtf8, const char* acceleratorUtf8, int 
 
     try {
         auto* ctx = new IosOnnxBridgeContext();
-        ctx->env = std::make_unique<Ort::Env>(ORT_LOGGING_LEVEL_WARNING, "DormVisionIos");
+        ctx->env.reset(new Ort::Env(ORT_LOGGING_LEVEL_WARNING, "DormVisionIos"));
 
         Ort::SessionOptions opts;
         opts.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
@@ -232,7 +233,7 @@ void* DV_OnnxCreate(const char* modelPathUtf8, const char* acceleratorUtf8, int 
             }
         }
 
-        ctx->session = std::make_unique<Ort::Session>(*ctx->env, modelPathUtf8, opts);
+        ctx->session.reset(new Ort::Session(*ctx->env, modelPathUtf8, opts));
 
         Ort::AllocatorWithDefaultOptions allocator;
         auto inName = ctx->session->GetInputNameAllocated(0, allocator);

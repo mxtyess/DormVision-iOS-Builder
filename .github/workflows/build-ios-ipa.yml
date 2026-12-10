@@ -47,7 +47,7 @@ jobs:
         working-directory: ios_xcode
         run: |
           set -o pipefail
-          xcodebuild -project Unity-iPhone.xcodeproj \
+          if ! xcodebuild -project Unity-iPhone.xcodeproj \
             -scheme Unity-iPhone \
             -configuration Release \
             -sdk iphoneos \
@@ -56,7 +56,14 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             AD_HOC_CODE_SIGNING_ALLOWED=YES \
-            build 2>&1 | tail -n 200
+            build > xcodebuild.log 2>&1; then
+            echo "=== XCODEBUILD ERRORS ==="
+            grep -nE "error:|fatal error:|Undefined symbols|ld:|BUILD FAILED" xcodebuild.log | tail -n 120 || true
+            echo "=== XCODEBUILD TAIL ==="
+            tail -n 80 xcodebuild.log
+            exit 1
+          fi
+          tail -n 40 xcodebuild.log
 
       - name: Package unsigned IPA
         if: steps.check_xcode.outputs.exists == 'true'
