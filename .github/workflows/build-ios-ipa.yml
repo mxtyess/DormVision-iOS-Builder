@@ -1,0 +1,82 @@
+name: Build iOS Unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ios_xcode/**'
+      - '.github/workflows/build-ios-ipa.yml'
+  workflow_dispatch:
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository with Git LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Verify exported Xcode project exists
+        id: check_xcode
+        run: |
+          if [ ! -f "ios_xcode/Unity-iPhone.xcodeproj/project.pbxproj" ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "未检测到 ios_xcode/Unity-iPhone.xcodeproj/project.pbxproj，请先在 Windows Unity 导出 Xcode 工程并运行 Export-And-Push-iOS.ps1。"
+          else
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install CocoaPods dependencies (onnxruntime-objc)
+        if: steps.check_xcode.outputs.exists == 'true'
+        working-directory: ios_xcode
+        run: |
+          if [ -f "Podfile" ]; then
+            pod install --repo-update
+          fi
+
+      - name: Build unsigned iOS app (Release, iphoneos)
+        if: steps.check_xcode.outputs.exists == 'true'
+        working-directory: ios_xcode
+        run: |
+          set -o pipefail
+          if [ -d "Unity-iPhone.xcworkspace" ]; then
+            TARGET_FLAGS="-workspace Unity-iPhone.xcworkspace"
+          else
+            TARGET_FLAGS="-project Unity-iPhone.xcodeproj"
+          fi
+
+          xcodebuild $TARGET_FLAGS \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build | tail -n 120
+
+      - name: Package unsigned IPA
+        if: steps.check_xcode.outputs.exists == 'true'
+        run: |
+          APP_PATH=$(find ios_xcode/build/Build/Products/Release-iphoneos -maxdepth 2 -name "*.app" | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Error: No .app bundle produced"
+            exit 1
+          fi
+          rm -rf Payload DormVision_iOS_unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r -y DormVision_iOS_unsigned.ipa Payload
+          ls -lh DormVision_iOS_unsigned.ipa
+
+      - name: Upload unsigned IPA artifact
+        if: steps.check_xcode.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DormVision-iOS-Unsigned-IPA
+          path: DormVision_iOS_unsigned.ipa
+          retention-days: 14
