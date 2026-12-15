@@ -172,7 +172,7 @@ static Il2CppTokenAdjustorThunkPair s_adjustorThunks[4] =
 };
 static const int32_t s_InvokerIndices[72] = 
 {
-	15307,
+	15308,
 	9854,
 	9547,
 	7612,
@@ -202,9 +202,9 @@ static const int32_t s_InvokerIndices[72] =
 	9854,
 	902,
 	902,
-	13244,
+	13245,
 	10280,
-	11084,
+	11085,
 	9854,
 	9854,
 	9854,
@@ -212,14 +212,14 @@ static const int32_t s_InvokerIndices[72] =
 	9854,
 	9854,
 	9854,
-	14993,
+	14994,
 	9854,
-	12195,
-	11586,
+	12196,
+	11587,
 	10444,
-	13569,
-	11572,
-	15279,
+	13570,
+	11573,
+	15280,
 	1444,
 	5788,
 	5503,
@@ -243,7 +243,7 @@ static const int32_t s_InvokerIndices[72] =
 	1945,
 	4351,
 	7902,
-	12059,
+	12060,
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_RealityScanner_AndroidDepth_CodeGenModule;
 const Il2CppCodeGenModule g_RealityScanner_AndroidDepth_CodeGenModule = 

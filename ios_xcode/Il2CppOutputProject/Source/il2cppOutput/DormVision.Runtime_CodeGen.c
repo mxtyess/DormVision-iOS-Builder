@@ -27,6 +27,7 @@ extern void DebugOverlayView_ApplyMode_mA2145E931EA6FB4FADAD0C96243AE76FA6C38060
 extern void DebugOverlayView_UpdateTelemetry_m10337E280F9CB85A879CD9C490D1DC2C8E543AC3 (void);
 extern void DebugOverlayView__ctor_m76AEE8DB42FDE51E3945216D0482AF52BEF6F803 (void);
 extern void DetectionBoxItem_SetRectScreen_m67C935DFD4D2597D5F3C8212E0DCA810786B7522 (void);
+extern void DetectionBoxItem_ApplyEdge_m2A1E6B64582E2FF84776B55A5CE03E69150D3158 (void);
 extern void DetectionBoxItem__ctor_mDECF1EC4533DB59098E1C5795313F5CF4C4406CB (void);
 extern void DetectionBoxView_Bind_m7860C33AB05EA592745AB301245E433B9388D975 (void);
 extern void DetectionBoxView_RenderBoxes_m1572CE07C765F09561CF69A3741C37E6D5F2E160 (void);
@@ -86,14 +87,16 @@ extern void U3CU3Ec__cctor_mCC2D45459CB3BB23DBEA9667D62A11DC86E1A6D0 (void);
 extern void U3CU3Ec__ctor_m2ACBAD19730F970338B02DE9849CCF7573B1C1B0 (void);
 extern void U3CU3Ec_U3C_ctorU3Eb__27_0_m04DC858EA8ECF5AE24F43AED57310F801D24009D (void);
 extern void ArQrEasterEggController_Awake_m936304510D11BA0897C2D2A171E05E1A9629FC61 (void);
+extern void ArQrEasterEggController_OnDisable_mE15A66478CF9E91133AB7A873BFEDDAA7B188FD5 (void);
+extern void ArQrEasterEggController_OnEnable_m851DEA855325FEAEC25AFC88DAB23B991B2F2B29 (void);
 extern void ArQrEasterEggController_OnDestroy_m1649FBC40A01C4BCF5EA0A77D1E030B4766CD981 (void);
 extern void ArQrEasterEggController_HandleOverlayClosed_mB6D6C1A77129A0A2DFD0B2E607462B16ED619C6E (void);
 extern void ArQrEasterEggController_Update_mD1F07571C9B948F8D13AB6DDC10915E12ECBB78A (void);
 extern void ArQrEasterEggController_TryCaptureAndDecodeLuma_mE9CD36FF75CAEC5730C196589879B35AEE1265A3 (void);
 extern void ArQrEasterEggController_EstimateWorldPosition_m84C2F539846163BA5BA0B40DE0C681B7A4270C41 (void);
 extern void ArQrEasterEggController__ctor_m28A7A759D354CF560893059C4BA015DF58946C71 (void);
-extern void U3CU3Ec__DisplayClass20_0__ctor_mDBDEAC3FDCA536B38C37878620DA6B9C474E8607 (void);
-extern void U3CU3Ec__DisplayClass20_0_U3CTryCaptureAndDecodeLumaU3Eb__0_m5ED1F60317FE865AD5936DB0EE361CD28DBB50C4 (void);
+extern void U3CU3Ec__DisplayClass23_0__ctor_mB9CCBB2B42FAD190BDD2FDDBE2A28AE2ED7F61C9 (void);
+extern void U3CU3Ec__DisplayClass23_0_U3CTryCaptureAndDecodeLumaU3Eb__0_mE5F04F454C9239E8120B7AE71718C3DDD0931242 (void);
 extern void QrPayloadDecoder_DV_QrDetectFromLuma_mAC88075218D38BB89570E1087CD8F36C2A897B02 (void);
 extern void QrPayloadDecoder_IsSpeedJumpPayload_mC5E0EED3AB6A51FA0A5686F7D96BC0E9F7562561 (void);
 extern void QrPayloadDecoder_TryDecodeLuma_mC6FEE97CEEA82458A06137ED99F069405C01E304 (void);
@@ -447,12 +450,15 @@ extern void ARFoundationFrameSource_get_SourceHeight_mFFA9BA80717B8A98E0E7A58751
 extern void ARFoundationFrameSource_set_SourceHeight_m6ABBFA1B2ADA48427208DBFDA91EB14F7283CE8E (void);
 extern void ARFoundationFrameSource_SetCameraManager_mB338BC0A9F353F248D827BDB8D0D4D0D471ADF8A (void);
 extern void ARFoundationFrameSource_Awake_mA7AE8E0B060A8755A90E3177BD113F5032709181 (void);
+extern void ARFoundationFrameSource_OnEnable_m9D7BAB2D986F637315D4B38122C9DAFDA1BAC3D4 (void);
+extern void ARFoundationFrameSource_OnDisable_mEDF8A7370C1265BF25CA9CA2085055AFFC4AFD61 (void);
+extern void ARFoundationFrameSource_OnDestroy_m32E8749F3EAB045B02F8A4657858963220EFFD1D (void);
 extern void ARFoundationFrameSource_RequestCapture_mCB02BA6CBBF7EB1A1C905AF268C45ED266450E8B (void);
 extern void ARFoundationFrameSource_TryGetLatestFrame_m0EC468F656D20B25BFDFDE5934D1126C3E933FA1 (void);
 extern void ARFoundationFrameSource_ResolveRotationDegrees_m7F75D9024A34762C64512EA234F6E63EDF249007 (void);
 extern void ARFoundationFrameSource__ctor_m6BD75977B4FC00B7EC20831F8AC719E2327FDC6C (void);
-extern void U3CU3Ec__DisplayClass20_0__ctor_m63487D6ED146493AFE7BEFCD5BB3A9B48EE3D6B7 (void);
-extern void U3CU3Ec__DisplayClass20_0_U3CRequestCaptureU3Eb__0_m6D9CF22B0FDC396BCE6CF55E50CFE38498205031 (void);
+extern void U3CU3Ec__DisplayClass24_0__ctor_m6B6B0571DEB39173EBA0A244F6A6D42E524A6DE6 (void);
+extern void U3CU3Ec__DisplayClass24_0_U3CRequestCaptureU3Eb__0_m005630F23247E911E35C608D15FB0B1A844B448B (void);
 extern void WebCamFrameSource_get_IsAvailable_mADC5A32C23A23329B995FC1AD23490AA88AE16BF (void);
 extern void WebCamFrameSource_get_SourceWidth_mD3B92A5F0BDCFE37B0EA347DF0E2117F4F874B0F (void);
 extern void WebCamFrameSource_get_SourceHeight_m0581021F6B26820473EA13895D91DAAED8D982A9 (void);
@@ -466,7 +472,7 @@ extern void WorldLabelBinder_TryResolveWorldPosition_m6421010B3F90DF71C190328247
 extern void WorldLabelBinder_ResolveScreenPoint_m12DFA2AD2082800E7C9EE71DD3D3CEBFA35D82CB (void);
 extern void WorldLabelBinder_ResolveCamera_m11B895F18D385C167C76607A32315551FCFC4710 (void);
 extern void WorldLabelBinder__ctor_mE59BC55BE114471860C692F71FFCEB90290C71F3 (void);
-static Il2CppMethodPointer s_methodPointers[467] = 
+static Il2CppMethodPointer s_methodPointers[473] = 
 {
 	UnitySourceGeneratedAssemblyMonoScriptTypes_v1_Get_m4E8B53EBD6F45A5FF40C60683872E2F98FC1B332,
 	UnitySourceGeneratedAssemblyMonoScriptTypes_v1__ctor_m80A1627F00155F8A2979DC05D5DC5B933DA7E072,
@@ -483,6 +489,7 @@ static Il2CppMethodPointer s_methodPointers[467] =
 	DebugOverlayView_UpdateTelemetry_m10337E280F9CB85A879CD9C490D1DC2C8E543AC3,
 	DebugOverlayView__ctor_m76AEE8DB42FDE51E3945216D0482AF52BEF6F803,
 	DetectionBoxItem_SetRectScreen_m67C935DFD4D2597D5F3C8212E0DCA810786B7522,
+	DetectionBoxItem_ApplyEdge_m2A1E6B64582E2FF84776B55A5CE03E69150D3158,
 	DetectionBoxItem__ctor_mDECF1EC4533DB59098E1C5795313F5CF4C4406CB,
 	DetectionBoxView_Bind_m7860C33AB05EA592745AB301245E433B9388D975,
 	DetectionBoxView_RenderBoxes_m1572CE07C765F09561CF69A3741C37E6D5F2E160,
@@ -542,14 +549,16 @@ static Il2CppMethodPointer s_methodPointers[467] =
 	U3CU3Ec__ctor_m2ACBAD19730F970338B02DE9849CCF7573B1C1B0,
 	U3CU3Ec_U3C_ctorU3Eb__27_0_m04DC858EA8ECF5AE24F43AED57310F801D24009D,
 	ArQrEasterEggController_Awake_m936304510D11BA0897C2D2A171E05E1A9629FC61,
+	ArQrEasterEggController_OnDisable_mE15A66478CF9E91133AB7A873BFEDDAA7B188FD5,
+	ArQrEasterEggController_OnEnable_m851DEA855325FEAEC25AFC88DAB23B991B2F2B29,
 	ArQrEasterEggController_OnDestroy_m1649FBC40A01C4BCF5EA0A77D1E030B4766CD981,
 	ArQrEasterEggController_HandleOverlayClosed_mB6D6C1A77129A0A2DFD0B2E607462B16ED619C6E,
 	ArQrEasterEggController_Update_mD1F07571C9B948F8D13AB6DDC10915E12ECBB78A,
 	ArQrEasterEggController_TryCaptureAndDecodeLuma_mE9CD36FF75CAEC5730C196589879B35AEE1265A3,
 	ArQrEasterEggController_EstimateWorldPosition_m84C2F539846163BA5BA0B40DE0C681B7A4270C41,
 	ArQrEasterEggController__ctor_m28A7A759D354CF560893059C4BA015DF58946C71,
-	U3CU3Ec__DisplayClass20_0__ctor_mDBDEAC3FDCA536B38C37878620DA6B9C474E8607,
-	U3CU3Ec__DisplayClass20_0_U3CTryCaptureAndDecodeLumaU3Eb__0_m5ED1F60317FE865AD5936DB0EE361CD28DBB50C4,
+	U3CU3Ec__DisplayClass23_0__ctor_mB9CCBB2B42FAD190BDD2FDDBE2A28AE2ED7F61C9,
+	U3CU3Ec__DisplayClass23_0_U3CTryCaptureAndDecodeLumaU3Eb__0_mE5F04F454C9239E8120B7AE71718C3DDD0931242,
 	QrPayloadDecoder_DV_QrDetectFromLuma_mAC88075218D38BB89570E1087CD8F36C2A897B02,
 	QrPayloadDecoder_IsSpeedJumpPayload_mC5E0EED3AB6A51FA0A5686F7D96BC0E9F7562561,
 	QrPayloadDecoder_TryDecodeLuma_mC6FEE97CEEA82458A06137ED99F069405C01E304,
@@ -911,12 +920,15 @@ static Il2CppMethodPointer s_methodPointers[467] =
 	ARFoundationFrameSource_set_SourceHeight_m6ABBFA1B2ADA48427208DBFDA91EB14F7283CE8E,
 	ARFoundationFrameSource_SetCameraManager_mB338BC0A9F353F248D827BDB8D0D4D0D471ADF8A,
 	ARFoundationFrameSource_Awake_mA7AE8E0B060A8755A90E3177BD113F5032709181,
+	ARFoundationFrameSource_OnEnable_m9D7BAB2D986F637315D4B38122C9DAFDA1BAC3D4,
+	ARFoundationFrameSource_OnDisable_mEDF8A7370C1265BF25CA9CA2085055AFFC4AFD61,
+	ARFoundationFrameSource_OnDestroy_m32E8749F3EAB045B02F8A4657858963220EFFD1D,
 	ARFoundationFrameSource_RequestCapture_mCB02BA6CBBF7EB1A1C905AF268C45ED266450E8B,
 	ARFoundationFrameSource_TryGetLatestFrame_m0EC468F656D20B25BFDFDE5934D1126C3E933FA1,
 	ARFoundationFrameSource_ResolveRotationDegrees_m7F75D9024A34762C64512EA234F6E63EDF249007,
 	ARFoundationFrameSource__ctor_m6BD75977B4FC00B7EC20831F8AC719E2327FDC6C,
-	U3CU3Ec__DisplayClass20_0__ctor_m63487D6ED146493AFE7BEFCD5BB3A9B48EE3D6B7,
-	U3CU3Ec__DisplayClass20_0_U3CRequestCaptureU3Eb__0_m6D9CF22B0FDC396BCE6CF55E50CFE38498205031,
+	U3CU3Ec__DisplayClass24_0__ctor_m6B6B0571DEB39173EBA0A244F6A6D42E524A6DE6,
+	U3CU3Ec__DisplayClass24_0_U3CRequestCaptureU3Eb__0_m005630F23247E911E35C608D15FB0B1A844B448B,
 	NULL,
 	NULL,
 	NULL,
@@ -940,12 +952,12 @@ extern void CameraFrame_get_uprightWidth_mEDD6C8AAF373C4111FD42FD1A3DC043E2CE8C7
 extern void CameraFrame_get_uprightHeight_m689FE3FD6657A708823B2D48B2E1B5222B72EB55_AdjustorThunk (void);
 static Il2CppTokenAdjustorThunkPair s_adjustorThunks[2] = 
 {
-	{ 0x06000142, CameraFrame_get_uprightWidth_mEDD6C8AAF373C4111FD42FD1A3DC043E2CE8C79D_AdjustorThunk },
-	{ 0x06000143, CameraFrame_get_uprightHeight_m689FE3FD6657A708823B2D48B2E1B5222B72EB55_AdjustorThunk },
+	{ 0x06000145, CameraFrame_get_uprightWidth_mEDD6C8AAF373C4111FD42FD1A3DC043E2CE8C79D_AdjustorThunk },
+	{ 0x06000146, CameraFrame_get_uprightHeight_m689FE3FD6657A708823B2D48B2E1B5222B72EB55_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[467] = 
+static const int32_t s_InvokerIndices[473] = 
 {
-	15306,
+	15307,
 	9854,
 	9547,
 	7612,
@@ -960,11 +972,12 @@ static const int32_t s_InvokerIndices[467] =
 	44,
 	9854,
 	419,
+	10457,
 	9854,
 	4229,
 	7756,
 	9854,
-	15279,
+	15280,
 	7756,
 	7756,
 	30,
@@ -977,7 +990,7 @@ static const int32_t s_InvokerIndices[467] =
 	7784,
 	9854,
 	9854,
-	15279,
+	15280,
 	9547,
 	7756,
 	7756,
@@ -988,18 +1001,18 @@ static const int32_t s_InvokerIndices[467] =
 	1556,
 	9854,
 	9854,
-	15279,
+	15280,
 	2180,
 	746,
 	9854,
-	15279,
+	15280,
 	2180,
 	3325,
 	7707,
 	9854,
-	15279,
-	14772,
-	11206,
+	15280,
+	14773,
+	11207,
 	9641,
 	7707,
 	9806,
@@ -1014,10 +1027,12 @@ static const int32_t s_InvokerIndices[467] =
 	4302,
 	9854,
 	2025,
-	11960,
-	15279,
+	11961,
+	15280,
 	9854,
 	9757,
+	9854,
+	9854,
 	9854,
 	9854,
 	9854,
@@ -1028,17 +1043,17 @@ static const int32_t s_InvokerIndices[467] =
 	9854,
 	9854,
 	10243,
-	14316,
-	10518,
-	10518,
-	12186,
-	14671,
-	15279,
+	14317,
+	10519,
+	10519,
+	12187,
+	14672,
+	15280,
 	7756,
 	7756,
 	9547,
 	7612,
-	12223,
+	12224,
 	2186,
 	9854,
 	9854,
@@ -1051,16 +1066,16 @@ static const int32_t s_InvokerIndices[467] =
 	9854,
 	9854,
 	9854,
-	15219,
-	13383,
+	15220,
+	13384,
 	10194,
 	10193,
-	13383,
+	13384,
 	9854,
-	15279,
+	15280,
 	9854,
-	15279,
-	15279,
+	15280,
+	15280,
 	9854,
 	9854,
 	9693,
@@ -1070,8 +1085,8 @@ static const int32_t s_InvokerIndices[467] =
 	7756,
 	7756,
 	7756,
-	14993,
-	14993,
+	14994,
+	14994,
 	7756,
 	7756,
 	7756,
@@ -1096,7 +1111,7 @@ static const int32_t s_InvokerIndices[467] =
 	770,
 	9854,
 	9854,
-	12241,
+	12242,
 	9854,
 	9854,
 	9854,
@@ -1121,14 +1136,14 @@ static const int32_t s_InvokerIndices[467] =
 	7818,
 	9854,
 	9854,
-	13038,
-	14316,
-	13038,
-	13038,
+	13039,
+	14317,
+	13039,
+	13039,
 	9854,
 	9854,
-	15279,
-	15279,
+	15280,
+	15280,
 	9854,
 	2882,
 	9547,
@@ -1197,7 +1212,7 @@ static const int32_t s_InvokerIndices[467] =
 	2180,
 	7612,
 	9854,
-	15279,
+	15280,
 	9693,
 	9547,
 	7612,
@@ -1231,7 +1246,7 @@ static const int32_t s_InvokerIndices[467] =
 	9854,
 	7818,
 	9854,
-	15279,
+	15280,
 	9854,
 	9854,
 	9854,
@@ -1251,7 +1266,7 @@ static const int32_t s_InvokerIndices[467] =
 	9693,
 	2175,
 	10434,
-	14316,
+	14317,
 	7756,
 	6836,
 	9547,
@@ -1262,22 +1277,22 @@ static const int32_t s_InvokerIndices[467] =
 	9854,
 	9854,
 	9854,
-	10779,
-	13077,
-	12196,
+	10780,
+	13078,
+	12197,
 	9854,
 	9641,
 	9641,
 	9854,
 	9854,
-	14663,
-	15279,
+	14664,
+	15280,
 	2230,
 	9693,
 	3261,
 	9854,
-	13467,
-	12225,
+	13468,
+	12226,
 	9854,
 	0,
 	0,
@@ -1287,13 +1302,13 @@ static const int32_t s_InvokerIndices[467] =
 	0,
 	0,
 	0,
-	12128,
-	14315,
-	14498,
-	14451,
+	12129,
+	14316,
+	14499,
+	14452,
 	10236,
-	12071,
-	14990,
+	12072,
+	14991,
 	9693,
 	9547,
 	9641,
@@ -1352,11 +1367,11 @@ static const int32_t s_InvokerIndices[467] =
 	9641,
 	7707,
 	9693,
-	15219,
-	15219,
-	14663,
-	13377,
-	14671,
+	15220,
+	15220,
+	14664,
+	13378,
+	14672,
 	2545,
 	2602,
 	6836,
@@ -1365,8 +1380,8 @@ static const int32_t s_InvokerIndices[467] =
 	9854,
 	9854,
 	9854,
-	15219,
-	14671,
+	15220,
+	14672,
 	6843,
 	9854,
 	9854,
@@ -1375,8 +1390,8 @@ static const int32_t s_InvokerIndices[467] =
 	9854,
 	9854,
 	9693,
-	15219,
-	14671,
+	15220,
+	14672,
 	2602,
 	2602,
 	1733,
@@ -1389,8 +1404,11 @@ static const int32_t s_InvokerIndices[467] =
 	7756,
 	9854,
 	9854,
+	9854,
+	9854,
+	9854,
 	5289,
-	13244,
+	13245,
 	9854,
 	9854,
 	2108,
@@ -1409,7 +1427,7 @@ static const int32_t s_InvokerIndices[467] =
 	9854,
 	2602,
 	2700,
-	14952,
+	14953,
 	9693,
 	9854,
 };
@@ -1417,7 +1435,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_DormVision_Runtime_CodeGenModule;
 const Il2CppCodeGenModule g_DormVision_Runtime_CodeGenModule = 
 {
 	"DormVision.Runtime.dll",
-	467,
+	473,
 	s_methodPointers,
 	2,
 	s_adjustorThunks,

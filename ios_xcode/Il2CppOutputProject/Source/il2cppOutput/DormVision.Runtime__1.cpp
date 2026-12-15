@@ -333,7 +333,7 @@ struct WorldLabelBinder_t9582435791CC6C1B62089BB19883385F76529EB8;
 struct XRCameraSubsystem_t1F15E4BAEF03223F63AB57E49D1B5DE06749D140;
 struct XROrigin_t5E534A6D886991AF3C1C64127E19A3A510009CFE;
 struct XRRaycastSubsystem_t48087E79DE9617C7E866875C8DDD3124C9E068B7;
-struct U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0;
+struct U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104;
 struct BridgeInfoPayload_tA6CA2098D52F9C6DDADC4E1C336C53AA8343A974;
 struct ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C;
 struct CameraCallback_t844E527BFE37BC0495E7F67993E43C07642DA9DD;
@@ -416,7 +416,7 @@ IL2CPP_EXTERN_C RuntimeClass* TrackedDetection_t18FE0AE714C706F6C0EC371B6C211CF4
 IL2CPP_EXTERN_C RuntimeClass* TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Type_t_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CU3Ec__DisplayClass14_0_tD81514B2C71D3B867ADA39372A25B4F75276D0CD_il2cpp_TypeInfo_var;
-IL2CPP_EXTERN_C RuntimeClass* U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* UnityAction_1_tAEFA3C1C529F0E1AD7C7C7AFC88822D359E7AC90_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* UnityAction_1_tDCC99FBA001EBDDF07829A18E8358DF5B8757F64_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var;
@@ -708,7 +708,7 @@ IL2CPP_EXTERN_C const RuntimeMethod* StructureInspectView_U3CSetupListenersU3Eb_
 IL2CPP_EXTERN_C const RuntimeMethod* StructureInspectView_U3CSetupListenersU3Eb__64_7_mC1164FEA91492ADD54AE5DCCF93B1DE1B095E78A_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* StructureInspectView_U3CSetupListenersU3Eb__64_8_mE6A293ABDFBB9402A904149F29F4DC0D8395C33F_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec__DisplayClass14_0_U3CPopulateU3Eb__0_m782AD4240AE594BEAD6987A14B64BB03E2A01FDD_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec__DisplayClass20_0_U3CRequestCaptureU3Eb__0_m6D9CF22B0FDC396BCE6CF55E50CFE38498205031_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec__DisplayClass24_0_U3CRequestCaptureU3Eb__0_m005630F23247E911E35C608D15FB0B1A844B448B_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* UnityEvent_1_AddListener_m44E396BC4484BD75427FDD8CBE0B533CCAD8C1EC_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* UnityEvent_1_AddListener_mC4A5C41CF8D2336E9459CA430A39B9CE7DA5A1BD_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeType* Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_0_0_0_var;
@@ -1107,7 +1107,7 @@ struct ValueType_t6D9B272BD21782F0A9A14F2E41F85A50E97A986F_marshaled_pinvoke
 struct ValueType_t6D9B272BD21782F0A9A14F2E41F85A50E97A986F_marshaled_com
 {
 };
-struct U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0  : public RuntimeObject
+struct U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104  : public RuntimeObject
 {
 	ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* ___U3CU3E4__this;
 	int32_t ___rot;
@@ -2802,6 +2802,7 @@ struct ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9  : publ
 	ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* ____rgbaBuffer;
 	bool ____converting;
 	bool ____hasReadyFrame;
+	bool ____disposed;
 	CameraFrame_t8C62EE484721DB00D6AE8888DBE012584AE8999C ____readyFrame;
 	int32_t ____frameCounter;
 	int32_t ___U3CSourceWidthU3Ek__BackingField;
@@ -4648,7 +4649,7 @@ inline ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* Object_FindObj
 {
 	return ((  ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* (*) (const RuntimeMethod*))Object_FindObjectOfType_TisRuntimeObject_m02DFBF011F3B59F777A5E521DB2A116DD496E968_gshared)(method);
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass20_0__ctor_m63487D6ED146493AFE7BEFCD5BB3A9B48EE3D6B7 (U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass24_0__ctor_m6B6B0571DEB39173EBA0A244F6A6D42E524A6DE6 (U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool ARCameraManager_TryAcquireLatestCpuImage_m79247340777701FCF1E9CF274D1FC6EAFE0AA874 (ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* __this, XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57* ___0_cpuImage, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRCpuImage_Dispose_m80B8CA56700DD5EB8A5613AA42F6F389D86A746B (XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t XRCpuImage_get_width_m176240EBEBBD41DC5AEF33F945C88E9492370AFA (XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57* __this, const RuntimeMethod* method) ;
@@ -11801,9 +11802,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DetectorSettings__ctor_m6EF8789E8BCDA4D5
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		__this->___confidenceThreshold = (0.479999989f);
-		__this->___pluginMinScore = (0.25f);
-		__this->___detectionHz = (8.0f);
+		__this->___confidenceThreshold = (0.280000001f);
+		__this->___pluginMinScore = (0.180000007f);
+		__this->___detectionHz = (6.0f);
 		__this->___lockConfirmSeconds = (0.5f);
 		__this->___lostGraceSeconds = (0.400000006f);
 		__this->___labelFadeSeconds = (0.200000003f);
@@ -11811,7 +11812,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DetectorSettings__ctor_m6EF8789E8BCDA4D5
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___modelRelativePath), (void*)_stringLiteral66FEA7661995CBD43CB8C9375A1B9E5405562CE5);
 		__this->___accelerator = _stringLiteralCAF9545342A34669ABF3672D72805549773C8310;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___accelerator), (void*)_stringLiteralCAF9545342A34669ABF3672D72805549773C8310);
-		__this->___threads = 4;
+		__this->___threads = 2;
 		__this->___editorReplayJsonResource = _stringLiteral07216E00596AB86AD33F50ECB2DE75F6E9B8F091;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___editorReplayJsonResource), (void*)_stringLiteral07216E00596AB86AD33F50ECB2DE75F6E9B8F091);
 		ScriptableObject__ctor_mD037FDB0B487295EA47F79A4DB1BF1846C9087FF(__this, NULL);
@@ -16502,6 +16503,29 @@ IL_0019:
 		return;
 	}
 }
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource_OnEnable_m9D7BAB2D986F637315D4B38122C9DAFDA1BAC3D4 (ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* __this, const RuntimeMethod* method) 
+{
+	{
+		__this->____disposed = (bool)0;
+		return;
+	}
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource_OnDisable_mEDF8A7370C1265BF25CA9CA2085055AFFC4AFD61 (ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* __this, const RuntimeMethod* method) 
+{
+	{
+		__this->____disposed = (bool)1;
+		__this->____hasReadyFrame = (bool)0;
+		return;
+	}
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource_OnDestroy_m32E8749F3EAB045B02F8A4657858963220EFFD1D (ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* __this, const RuntimeMethod* method) 
+{
+	{
+		__this->____disposed = (bool)1;
+		__this->____hasReadyFrame = (bool)0;
+		return;
+	}
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource_RequestCapture_mCB02BA6CBBF7EB1A1C905AF268C45ED266450E8B (ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16510,12 +16534,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource_RequestCapture_m
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_3_t83DB895DFE4ACE64F1FF8BCB000A219C79F59A00_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_FindObjectOfType_TisARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F_mF55990D2494651CA4DEEE92470F8B341AFF1A089_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass20_0_U3CRequestCaptureU3Eb__0_m6D9CF22B0FDC396BCE6CF55E50CFE38498205031_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass24_0_U3CRequestCaptureU3Eb__0_m005630F23247E911E35C608D15FB0B1A844B448B_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
-	U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* V_0 = NULL;
+	U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* V_0 = NULL;
 	XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57 V_1;
 	memset((&V_1), 0, sizeof(V_1));
 	XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57 V_2;
@@ -16527,91 +16551,103 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource_RequestCapture_m
 	ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62 V_6;
 	memset((&V_6), 0, sizeof(V_6));
 	int32_t V_7 = 0;
-	ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62* G_B13_0 = NULL;
-	ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62* G_B12_0 = NULL;
-	int32_t G_B14_0 = 0;
-	ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62* G_B14_1 = NULL;
+	ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62* G_B15_0 = NULL;
+	ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62* G_B14_0 = NULL;
+	int32_t G_B16_0 = 0;
+	ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62* G_B16_1 = NULL;
 	{
-		U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* L_0 = (U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0_il2cpp_TypeInfo_var);
-		U3CU3Ec__DisplayClass20_0__ctor_m63487D6ED146493AFE7BEFCD5BB3A9B48EE3D6B7(L_0, NULL);
+		U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* L_0 = (U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104_il2cpp_TypeInfo_var);
+		U3CU3Ec__DisplayClass24_0__ctor_m6B6B0571DEB39173EBA0A244F6A6D42E524A6DE6(L_0, NULL);
 		V_0 = L_0;
-		U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* L_1 = V_0;
+		U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* L_1 = V_0;
 		NullCheck(L_1);
 		L_1->___U3CU3E4__this = __this;
 		Il2CppCodeGenWriteBarrier((void**)(&L_1->___U3CU3E4__this), (void*)__this);
-		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_2 = __this->___arCameraManager;
+		bool L_2 = __this->____disposed;
+		if (!L_2)
+		{
+			goto IL_0016;
+		}
+	}
+	{
+		return;
+	}
+
+IL_0016:
+	{
+		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_3 = __this->___arCameraManager;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_3;
-		L_3 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_3)
+		bool L_4;
+		L_4 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_3, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_4)
 		{
-			goto IL_0035;
+			goto IL_003e;
 		}
 	}
 	{
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_4;
-		L_4 = Object_FindObjectOfType_TisARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F_mF55990D2494651CA4DEEE92470F8B341AFF1A089(Object_FindObjectOfType_TisARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F_mF55990D2494651CA4DEEE92470F8B341AFF1A089_RuntimeMethod_var);
-		__this->___arCameraManager = L_4;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___arCameraManager), (void*)L_4);
-		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_5 = __this->___arCameraManager;
-		bool L_6;
-		L_6 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_5, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_6)
+		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_5;
+		L_5 = Object_FindObjectOfType_TisARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F_mF55990D2494651CA4DEEE92470F8B341AFF1A089(Object_FindObjectOfType_TisARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F_mF55990D2494651CA4DEEE92470F8B341AFF1A089_RuntimeMethod_var);
+		__this->___arCameraManager = L_5;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___arCameraManager), (void*)L_5);
+		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_6 = __this->___arCameraManager;
+		bool L_7;
+		L_7 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_6, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_7)
 		{
-			goto IL_0035;
+			goto IL_003e;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0035:
+IL_003e:
 	{
-		bool L_7 = __this->____converting;
-		if (L_7)
+		bool L_8 = __this->____converting;
+		if (L_8)
 		{
-			goto IL_0045;
+			goto IL_004e;
 		}
 	}
 	{
-		bool L_8 = __this->____hasReadyFrame;
-		if (!L_8)
+		bool L_9 = __this->____hasReadyFrame;
+		if (!L_9)
 		{
-			goto IL_0046;
+			goto IL_004f;
 		}
 	}
 
-IL_0045:
+IL_004e:
 	{
 		return;
 	}
 
-IL_0046:
+IL_004f:
 	{
-		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_9 = __this->___arCameraManager;
-		NullCheck(L_9);
-		bool L_10;
-		L_10 = ARCameraManager_TryAcquireLatestCpuImage_m79247340777701FCF1E9CF274D1FC6EAFE0AA874(L_9, (&V_1), NULL);
-		if (L_10)
+		ARCameraManager_t6E957EA922911B8447D086D9FB1F860EC967BD9F* L_10 = __this->___arCameraManager;
+		NullCheck(L_10);
+		bool L_11;
+		L_11 = ARCameraManager_TryAcquireLatestCpuImage_m79247340777701FCF1E9CF274D1FC6EAFE0AA874(L_10, (&V_1), NULL);
+		if (L_11)
 		{
-			goto IL_0056;
+			goto IL_005f;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0056:
+IL_005f:
 	{
-		XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57 L_11 = V_1;
-		V_2 = L_11;
+		XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57 L_12 = V_1;
+		V_2 = L_12;
 	}
 	{
 		auto __finallyBlock = il2cpp::utils::Finally([&]
 		{
 
-FINALLY_012b:
+FINALLY_0134:
 			{
 				il2cpp_codegen_runtime_class_init_inline(XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57_il2cpp_TypeInfo_var);
 				XRCpuImage_Dispose_m80B8CA56700DD5EB8A5613AA42F6F389D86A746B((&V_2), NULL);
@@ -16622,102 +16658,102 @@ FINALLY_012b:
 		{
 			{
 				il2cpp_codegen_runtime_class_init_inline(XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57_il2cpp_TypeInfo_var);
-				int32_t L_12;
-				L_12 = XRCpuImage_get_width_m176240EBEBBD41DC5AEF33F945C88E9492370AFA((&V_1), NULL);
-				V_3 = L_12;
 				int32_t L_13;
-				L_13 = XRCpuImage_get_height_m139489AD26B264FA46EE5659258BBF9C6584E5E9((&V_1), NULL);
-				V_4 = L_13;
-				int32_t L_14 = V_3;
-				int32_t L_15 = __this->___downsampleThresholdWidth;
-				if ((((int32_t)L_14) <= ((int32_t)L_15)))
+				L_13 = XRCpuImage_get_width_m176240EBEBBD41DC5AEF33F945C88E9492370AFA((&V_1), NULL);
+				V_3 = L_13;
+				int32_t L_14;
+				L_14 = XRCpuImage_get_height_m139489AD26B264FA46EE5659258BBF9C6584E5E9((&V_1), NULL);
+				V_4 = L_14;
+				int32_t L_15 = V_3;
+				int32_t L_16 = __this->___downsampleThresholdWidth;
+				if ((((int32_t)L_15) <= ((int32_t)L_16)))
 				{
-					goto IL_0088_1;
+					goto IL_0091_1;
 				}
 			}
 			{
-				int32_t L_16 = V_3;
-				int32_t L_17;
-				L_17 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(2, ((int32_t)(L_16/2)), NULL);
-				V_3 = L_17;
-				int32_t L_18 = V_4;
-				int32_t L_19;
-				L_19 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(2, ((int32_t)(L_18/2)), NULL);
-				V_4 = L_19;
+				int32_t L_17 = V_3;
+				int32_t L_18;
+				L_18 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(2, ((int32_t)(L_17/2)), NULL);
+				V_3 = L_18;
+				int32_t L_19 = V_4;
+				int32_t L_20;
+				L_20 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(2, ((int32_t)(L_19/2)), NULL);
+				V_4 = L_20;
 			}
 
-IL_0088_1:
+IL_0091_1:
 			{
 				il2cpp_codegen_initobj((&V_6), sizeof(ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62));
 				il2cpp_codegen_runtime_class_init_inline(XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57_il2cpp_TypeInfo_var);
-				int32_t L_20;
-				L_20 = XRCpuImage_get_width_m176240EBEBBD41DC5AEF33F945C88E9492370AFA((&V_1), NULL);
 				int32_t L_21;
-				L_21 = XRCpuImage_get_height_m139489AD26B264FA46EE5659258BBF9C6584E5E9((&V_1), NULL);
-				RectInt_t1744D10E1063135DA9D574F95205B98DAC600CB8 L_22;
-				memset((&L_22), 0, sizeof(L_22));
-				RectInt__ctor_m6E8B3A6C7EE11257A6B438E36274116FE39B5B42_inline((&L_22), 0, 0, L_20, L_21, NULL);
-				ConversionParams_set_inputRect_m7965864AED4C5176D58F3766D6BBB35DFF7BC903_inline((&V_6), L_22, NULL);
-				int32_t L_23 = V_3;
-				int32_t L_24 = V_4;
-				Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_25;
-				memset((&L_25), 0, sizeof(L_25));
-				Vector2Int__ctor_mC20D1312133EB8CB63EC11067088B043660F11CE_inline((&L_25), L_23, L_24, NULL);
-				ConversionParams_set_outputDimensions_m97EC09EE536EA456A18894311BF75AC9D5A90A3B_inline((&V_6), L_25, NULL);
+				L_21 = XRCpuImage_get_width_m176240EBEBBD41DC5AEF33F945C88E9492370AFA((&V_1), NULL);
+				int32_t L_22;
+				L_22 = XRCpuImage_get_height_m139489AD26B264FA46EE5659258BBF9C6584E5E9((&V_1), NULL);
+				RectInt_t1744D10E1063135DA9D574F95205B98DAC600CB8 L_23;
+				memset((&L_23), 0, sizeof(L_23));
+				RectInt__ctor_m6E8B3A6C7EE11257A6B438E36274116FE39B5B42_inline((&L_23), 0, 0, L_21, L_22, NULL);
+				ConversionParams_set_inputRect_m7965864AED4C5176D58F3766D6BBB35DFF7BC903_inline((&V_6), L_23, NULL);
+				int32_t L_24 = V_3;
+				int32_t L_25 = V_4;
+				Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_26;
+				memset((&L_26), 0, sizeof(L_26));
+				Vector2Int__ctor_mC20D1312133EB8CB63EC11067088B043660F11CE_inline((&L_26), L_24, L_25, NULL);
+				ConversionParams_set_outputDimensions_m97EC09EE536EA456A18894311BF75AC9D5A90A3B_inline((&V_6), L_26, NULL);
 				ConversionParams_set_outputFormat_mA82EA0ECC19D14AECBA318B9B485D08CFB46A1F4_inline((&V_6), 4, NULL);
-				bool L_26 = __this->___mirrorY;
-				if (L_26)
+				bool L_27 = __this->___mirrorY;
+				if (L_27)
 				{
-					G_B13_0 = (&V_6);
-					goto IL_00d0_1;
+					G_B15_0 = (&V_6);
+					goto IL_00d9_1;
 				}
-				G_B12_0 = (&V_6);
+				G_B14_0 = (&V_6);
 			}
 			{
-				G_B14_0 = 0;
-				G_B14_1 = G_B12_0;
-				goto IL_00d1_1;
-			}
-
-IL_00d0_1:
-			{
-				G_B14_0 = 2;
-				G_B14_1 = G_B13_0;
+				G_B16_0 = 0;
+				G_B16_1 = G_B14_0;
+				goto IL_00da_1;
 			}
 
-IL_00d1_1:
+IL_00d9_1:
 			{
-				ConversionParams_set_transformation_mBCE73B14CCE8A31A258C6B8F6104446A2D495A0F_inline(G_B14_1, G_B14_0, NULL);
-				ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62 L_27 = V_6;
-				V_5 = L_27;
+				G_B16_0 = 2;
+				G_B16_1 = G_B15_0;
+			}
+
+IL_00da_1:
+			{
+				ConversionParams_set_transformation_mBCE73B14CCE8A31A258C6B8F6104446A2D495A0F_inline(G_B16_1, G_B16_0, NULL);
+				ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62 L_28 = V_6;
+				V_5 = L_28;
 				__this->____converting = (bool)1;
-				U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* L_28 = V_0;
-				int32_t L_29 = V_3;
-				int32_t L_30 = V_4;
-				int32_t L_31;
-				L_31 = ARFoundationFrameSource_ResolveRotationDegrees_m7F75D9024A34762C64512EA234F6E63EDF249007(L_29, L_30, NULL);
-				NullCheck(L_28);
-				L_28->___rot = L_31;
-				U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* L_32 = V_0;
-				int32_t L_33 = __this->____frameCounter;
-				V_7 = ((int32_t)il2cpp_codegen_add(L_33, 1));
-				int32_t L_34 = V_7;
-				__this->____frameCounter = L_34;
+				U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* L_29 = V_0;
+				int32_t L_30 = V_3;
+				int32_t L_31 = V_4;
+				int32_t L_32;
+				L_32 = ARFoundationFrameSource_ResolveRotationDegrees_m7F75D9024A34762C64512EA234F6E63EDF249007(L_30, L_31, NULL);
+				NullCheck(L_29);
+				L_29->___rot = L_32;
+				U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* L_33 = V_0;
+				int32_t L_34 = __this->____frameCounter;
+				V_7 = ((int32_t)il2cpp_codegen_add(L_34, 1));
 				int32_t L_35 = V_7;
-				NullCheck(L_32);
-				L_32->___fid = L_35;
-				U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* L_36 = V_0;
-				float L_37;
-				L_37 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
-				NullCheck(L_36);
-				L_36->___ts = L_37;
-				ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62 L_38 = V_5;
-				U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* L_39 = V_0;
-				Action_3_t83DB895DFE4ACE64F1FF8BCB000A219C79F59A00* L_40 = (Action_3_t83DB895DFE4ACE64F1FF8BCB000A219C79F59A00*)il2cpp_codegen_object_new(Action_3_t83DB895DFE4ACE64F1FF8BCB000A219C79F59A00_il2cpp_TypeInfo_var);
-				Action_3__ctor_m3FB62C6B3214729F94F44A53871788E6AF79E00C(L_40, L_39, (intptr_t)((void*)U3CU3Ec__DisplayClass20_0_U3CRequestCaptureU3Eb__0_m6D9CF22B0FDC396BCE6CF55E50CFE38498205031_RuntimeMethod_var), NULL);
+				__this->____frameCounter = L_35;
+				int32_t L_36 = V_7;
+				NullCheck(L_33);
+				L_33->___fid = L_36;
+				U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* L_37 = V_0;
+				float L_38;
+				L_38 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
+				NullCheck(L_37);
+				L_37->___ts = L_38;
+				ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62 L_39 = V_5;
+				U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* L_40 = V_0;
+				Action_3_t83DB895DFE4ACE64F1FF8BCB000A219C79F59A00* L_41 = (Action_3_t83DB895DFE4ACE64F1FF8BCB000A219C79F59A00*)il2cpp_codegen_object_new(Action_3_t83DB895DFE4ACE64F1FF8BCB000A219C79F59A00_il2cpp_TypeInfo_var);
+				Action_3__ctor_m3FB62C6B3214729F94F44A53871788E6AF79E00C(L_41, L_40, (intptr_t)((void*)U3CU3Ec__DisplayClass24_0_U3CRequestCaptureU3Eb__0_m005630F23247E911E35C608D15FB0B1A844B448B_RuntimeMethod_var), NULL);
 				il2cpp_codegen_runtime_class_init_inline(XRCpuImage_t36F512AD65D5B0AA1CC458C3666873D741C60A57_il2cpp_TypeInfo_var);
-				XRCpuImage_ConvertAsync_m881B8A7A185F454AB34151D858CA0AE8A54F2949((&V_1), L_38, L_40, NULL);
-				goto IL_0139;
+				XRCpuImage_ConvertAsync_m881B8A7A185F454AB34151D858CA0AE8A54F2949((&V_1), L_39, L_41, NULL);
+				goto IL_0142;
 			}
 		}
 		catch(Il2CppExceptionWrapper& e)
@@ -16726,7 +16762,7 @@ IL_00d1_1:
 		}
 	}
 
-IL_0139:
+IL_0142:
 	{
 		return;
 	}
@@ -16855,7 +16891,6 @@ IL_0048:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource__ctor_m6BD75977B4FC00B7EC20831F8AC719E2327FDC6C (ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* __this, const RuntimeMethod* method) 
 {
 	{
-		__this->___mirrorY = (bool)1;
 		__this->___downsampleThresholdWidth = ((int32_t)960);
 		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E(__this, NULL);
 		return;
@@ -16869,14 +16904,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ARFoundationFrameSource__ctor_m6BD75977B
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass20_0__ctor_m63487D6ED146493AFE7BEFCD5BB3A9B48EE3D6B7 (U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass24_0__ctor_m6B6B0571DEB39173EBA0A244F6A6D42E524A6DE6 (U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* __this, const RuntimeMethod* method) 
 {
 	{
 		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
 		return;
 	}
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass20_0_U3CRequestCaptureU3Eb__0_m6D9CF22B0FDC396BCE6CF55E50CFE38498205031 (U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0* __this, int32_t ___0_status, ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62 ___1_cp, NativeArray_1_t81F55263465517B73C455D3400CF67B4BADD85CF ___2_data, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass24_0_U3CRequestCaptureU3Eb__0_m005630F23247E911E35C608D15FB0B1A844B448B (U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104* __this, int32_t ___0_status, ConversionParams_t062706B15E2C508C54473A1FD72013C4381CCB62 ___1_cp, NativeArray_1_t81F55263465517B73C455D3400CF67B4BADD85CF ___2_data, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -16895,115 +16930,124 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass20_0_U3CRequestCapt
 		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		L_0->____converting = (bool)0;
-		int32_t L_1 = ___0_status;
-		if ((!(((uint32_t)L_1) == ((uint32_t)3))))
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_1 = __this->___U3CU3E4__this;
+		NullCheck(L_1);
+		bool L_2 = L_1->____disposed;
+		if (L_2)
 		{
-			goto IL_0019;
+			goto IL_0026;
 		}
 	}
 	{
-		bool L_2;
-		L_2 = NativeArray_1_get_IsCreated_mD74FCA194584E6EA7916853B62401EB78240A081_inline((&___2_data), NativeArray_1_get_IsCreated_mD74FCA194584E6EA7916853B62401EB78240A081_RuntimeMethod_var);
-		if (L_2)
+		int32_t L_3 = ___0_status;
+		if ((!(((uint32_t)L_3) == ((uint32_t)3))))
 		{
-			goto IL_001a;
+			goto IL_0026;
+		}
+	}
+	{
+		bool L_4;
+		L_4 = NativeArray_1_get_IsCreated_mD74FCA194584E6EA7916853B62401EB78240A081_inline((&___2_data), NativeArray_1_get_IsCreated_mD74FCA194584E6EA7916853B62401EB78240A081_RuntimeMethod_var);
+		if (L_4)
+		{
+			goto IL_0027;
 		}
 	}
 
-IL_0019:
+IL_0026:
 	{
 		return;
 	}
 
-IL_001a:
+IL_0027:
 	{
-		int32_t L_3;
-		L_3 = IL2CPP_NATIVEARRAY_GET_LENGTH(((&___2_data))->___m_Length);
-		V_0 = L_3;
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_4 = __this->___U3CU3E4__this;
-		NullCheck(L_4);
-		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_5 = L_4->____rgbaBuffer;
-		if (!L_5)
-		{
-			goto IL_003f;
-		}
-	}
-	{
+		int32_t L_5;
+		L_5 = IL2CPP_NATIVEARRAY_GET_LENGTH(((&___2_data))->___m_Length);
+		V_0 = L_5;
 		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_6 = __this->___U3CU3E4__this;
 		NullCheck(L_6);
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_7 = L_6->____rgbaBuffer;
-		NullCheck(L_7);
-		int32_t L_8 = V_0;
-		if ((((int32_t)((int32_t)(((RuntimeArray*)L_7)->max_length))) == ((int32_t)L_8)))
+		if (!L_7)
 		{
-			goto IL_0050;
+			goto IL_004c;
+		}
+	}
+	{
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_8 = __this->___U3CU3E4__this;
+		NullCheck(L_8);
+		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_9 = L_8->____rgbaBuffer;
+		NullCheck(L_9);
+		int32_t L_10 = V_0;
+		if ((((int32_t)((int32_t)(((RuntimeArray*)L_9)->max_length))) == ((int32_t)L_10)))
+		{
+			goto IL_005d;
 		}
 	}
 
-IL_003f:
+IL_004c:
 	{
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_9 = __this->___U3CU3E4__this;
-		int32_t L_10 = V_0;
-		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_11 = (ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)(ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)SZArrayNew(ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031_il2cpp_TypeInfo_var, (uint32_t)L_10);
-		NullCheck(L_9);
-		L_9->____rgbaBuffer = L_11;
-		Il2CppCodeGenWriteBarrier((void**)(&L_9->____rgbaBuffer), (void*)L_11);
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_11 = __this->___U3CU3E4__this;
+		int32_t L_12 = V_0;
+		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_13 = (ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)(ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)SZArrayNew(ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031_il2cpp_TypeInfo_var, (uint32_t)L_12);
+		NullCheck(L_11);
+		L_11->____rgbaBuffer = L_13;
+		Il2CppCodeGenWriteBarrier((void**)(&L_11->____rgbaBuffer), (void*)L_13);
 	}
 
-IL_0050:
+IL_005d:
 	{
-		NativeArray_1_t81F55263465517B73C455D3400CF67B4BADD85CF L_12 = ___2_data;
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_13 = __this->___U3CU3E4__this;
-		NullCheck(L_13);
-		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_14 = L_13->____rgbaBuffer;
-		int32_t L_15 = V_0;
-		NativeArray_1_Copy_m61452B9EDA2432B458E7DAA0ED83A82887D962AF(L_12, L_14, L_15, NativeArray_1_Copy_m61452B9EDA2432B458E7DAA0ED83A82887D962AF_RuntimeMethod_var);
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_16 = __this->___U3CU3E4__this;
-		Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_17;
-		L_17 = ConversionParams_get_outputDimensions_m6295F96DCE9B406AB6D79E8CD86A6FF388CF5035_inline((&___1_cp), NULL);
-		V_1 = L_17;
-		int32_t L_18;
-		L_18 = Vector2Int_get_x_mA2CACB1B6E6B5AD0CCC32B2CD2EDCE3ECEB50576_inline((&V_1), NULL);
-		NullCheck(L_16);
-		ARFoundationFrameSource_set_SourceWidth_m61967415AA16A70108D799705A93A287CA3A137D_inline(L_16, L_18, NULL);
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_19 = __this->___U3CU3E4__this;
-		Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_20;
-		L_20 = ConversionParams_get_outputDimensions_m6295F96DCE9B406AB6D79E8CD86A6FF388CF5035_inline((&___1_cp), NULL);
-		V_1 = L_20;
-		int32_t L_21;
-		L_21 = Vector2Int_get_y_m48454163ECF0B463FB5A16A0C4FC4B14DB0768B3_inline((&V_1), NULL);
-		NullCheck(L_19);
-		ARFoundationFrameSource_set_SourceHeight_m6ABBFA1B2ADA48427208DBFDA91EB14F7283CE8E_inline(L_19, L_21, NULL);
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_22 = __this->___U3CU3E4__this;
+		NativeArray_1_t81F55263465517B73C455D3400CF67B4BADD85CF L_14 = ___2_data;
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_15 = __this->___U3CU3E4__this;
+		NullCheck(L_15);
+		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_16 = L_15->____rgbaBuffer;
+		int32_t L_17 = V_0;
+		NativeArray_1_Copy_m61452B9EDA2432B458E7DAA0ED83A82887D962AF(L_14, L_16, L_17, NativeArray_1_Copy_m61452B9EDA2432B458E7DAA0ED83A82887D962AF_RuntimeMethod_var);
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_18 = __this->___U3CU3E4__this;
+		Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_19;
+		L_19 = ConversionParams_get_outputDimensions_m6295F96DCE9B406AB6D79E8CD86A6FF388CF5035_inline((&___1_cp), NULL);
+		V_1 = L_19;
+		int32_t L_20;
+		L_20 = Vector2Int_get_x_mA2CACB1B6E6B5AD0CCC32B2CD2EDCE3ECEB50576_inline((&V_1), NULL);
+		NullCheck(L_18);
+		ARFoundationFrameSource_set_SourceWidth_m61967415AA16A70108D799705A93A287CA3A137D_inline(L_18, L_20, NULL);
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_21 = __this->___U3CU3E4__this;
+		Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_22;
+		L_22 = ConversionParams_get_outputDimensions_m6295F96DCE9B406AB6D79E8CD86A6FF388CF5035_inline((&___1_cp), NULL);
+		V_1 = L_22;
+		int32_t L_23;
+		L_23 = Vector2Int_get_y_m48454163ECF0B463FB5A16A0C4FC4B14DB0768B3_inline((&V_1), NULL);
+		NullCheck(L_21);
+		ARFoundationFrameSource_set_SourceHeight_m6ABBFA1B2ADA48427208DBFDA91EB14F7283CE8E_inline(L_21, L_23, NULL);
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_24 = __this->___U3CU3E4__this;
 		il2cpp_codegen_initobj((&V_2), sizeof(CameraFrame_t8C62EE484721DB00D6AE8888DBE012584AE8999C));
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_23 = __this->___U3CU3E4__this;
-		NullCheck(L_23);
-		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_24 = L_23->____rgbaBuffer;
-		(&V_2)->___rgba = L_24;
-		Il2CppCodeGenWriteBarrier((void**)(&(&V_2)->___rgba), (void*)L_24);
 		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_25 = __this->___U3CU3E4__this;
 		NullCheck(L_25);
-		int32_t L_26;
-		L_26 = ARFoundationFrameSource_get_SourceWidth_mBD3DA5307F9B24D4D8D3423A37A6DC53CEE74579_inline(L_25, NULL);
-		(&V_2)->___width = L_26;
+		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_26 = L_25->____rgbaBuffer;
+		(&V_2)->___rgba = L_26;
+		Il2CppCodeGenWriteBarrier((void**)(&(&V_2)->___rgba), (void*)L_26);
 		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_27 = __this->___U3CU3E4__this;
 		NullCheck(L_27);
 		int32_t L_28;
-		L_28 = ARFoundationFrameSource_get_SourceHeight_mFFA9BA80717B8A98E0E7A5875130AB1F5197232C_inline(L_27, NULL);
-		(&V_2)->___height = L_28;
-		int32_t L_29 = __this->___rot;
-		(&V_2)->___rotationDeg = L_29;
-		int32_t L_30 = __this->___fid;
-		(&V_2)->___frameId = L_30;
-		float L_31 = __this->___ts;
-		(&V_2)->___timestamp = L_31;
-		CameraFrame_t8C62EE484721DB00D6AE8888DBE012584AE8999C L_32 = V_2;
-		NullCheck(L_22);
-		L_22->____readyFrame = L_32;
-		Il2CppCodeGenWriteBarrier((void**)&(((&L_22->____readyFrame))->___rgba), (void*)NULL);
-		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_33 = __this->___U3CU3E4__this;
-		NullCheck(L_33);
-		L_33->____hasReadyFrame = (bool)1;
+		L_28 = ARFoundationFrameSource_get_SourceWidth_mBD3DA5307F9B24D4D8D3423A37A6DC53CEE74579_inline(L_27, NULL);
+		(&V_2)->___width = L_28;
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_29 = __this->___U3CU3E4__this;
+		NullCheck(L_29);
+		int32_t L_30;
+		L_30 = ARFoundationFrameSource_get_SourceHeight_mFFA9BA80717B8A98E0E7A5875130AB1F5197232C_inline(L_29, NULL);
+		(&V_2)->___height = L_30;
+		int32_t L_31 = __this->___rot;
+		(&V_2)->___rotationDeg = L_31;
+		int32_t L_32 = __this->___fid;
+		(&V_2)->___frameId = L_32;
+		float L_33 = __this->___ts;
+		(&V_2)->___timestamp = L_33;
+		CameraFrame_t8C62EE484721DB00D6AE8888DBE012584AE8999C L_34 = V_2;
+		NullCheck(L_24);
+		L_24->____readyFrame = L_34;
+		Il2CppCodeGenWriteBarrier((void**)&(((&L_24->____readyFrame))->___rgba), (void*)NULL);
+		ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* L_35 = __this->___U3CU3E4__this;
+		NullCheck(L_35);
+		L_35->____hasReadyFrame = (bool)1;
 		return;
 	}
 }

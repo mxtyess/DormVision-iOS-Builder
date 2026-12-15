@@ -5413,7 +5413,7 @@ struct U3CFadeToastDialogU3Ed__155_t99A40EFAB9ECCB25A8519EC38037A9A3C35CFA90  : 
 	RuntimeObject* ___U3CU3E2__current;
 	ARDebugMenu_t6C30A780EA1B4AFEE8BDAE632CF7897AC044F271* ___U3CU3E4__this;
 };
-struct U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0  : public RuntimeObject
+struct U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104  : public RuntimeObject
 {
 	ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9* ___U3CU3E4__this;
 	int32_t ___rot;
@@ -5492,11 +5492,11 @@ struct Enumerator_t81434F7D5603121F3D7BD6DB916FE1C755307530  : public RuntimeObj
 	Animation_t6593B06C39E3B139808B19F2C719C860F3F61040* ___m_Outer;
 	int32_t ___m_CurrentIndex;
 };
-struct U3CU3Ec__DisplayClass55_0_tF59CA2F998FF617067BCDAEA7EE8A6577167B197  : public RuntimeObject
+struct U3CU3Ec__DisplayClass56_0_t7C072B10C929BF4721BBBD1D9F3FFDAE9E0B8B11  : public RuntimeObject
 {
 	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___callback;
 };
-struct U3CLoadAndActivateAct02RoutineU3Ed__63_tB061E05BD7973CEF66EA06ABE6D2F3C0581B68C6  : public RuntimeObject
+struct U3CLoadAndActivateAct02RoutineU3Ed__64_t553C634E95770B4D689E202C8085C23774B1F2D3  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -5511,12 +5511,12 @@ struct U3CConfigureIosOcclusionRoutineU3Ed__18_t7866F8E27EBEEC570EA774AE12AA248D
 	float ___U3CelapsedU3E5__2;
 	float ___U3CtimeoutU3E5__3;
 };
-struct U3CU3Ec__DisplayClass20_0_t097FC8075D0E9361E619C796F0EE8A758CFC2759  : public RuntimeObject
+struct U3CU3Ec__DisplayClass23_0_t77FD26106A7312A26A8D87B60A9A51DE256EBC60  : public RuntimeObject
 {
+	ArQrEasterEggController_t90B1840664CDBDE13E68CD27F5EE344FEBFA2014* ___U3CU3E4__this;
 	ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* ___taskBuffer;
 	int32_t ___dstW;
 	int32_t ___dstH;
-	ArQrEasterEggController_t90B1840664CDBDE13E68CD27F5EE344FEBFA2014* ___U3CU3E4__this;
 };
 struct U3CU3Ec_tB15EE8CAD7A79C2BC916C6233BF1E9A8D5C8DACE  : public RuntimeObject
 {
@@ -31384,6 +31384,7 @@ struct ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9  : publ
 	ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* ____rgbaBuffer;
 	bool ____converting;
 	bool ____hasReadyFrame;
+	bool ____disposed;
 	CameraFrame_t8C62EE484721DB00D6AE8888DBE012584AE8999C ____readyFrame;
 	int32_t ____frameCounter;
 	int32_t ___U3CSourceWidthU3Ek__BackingField;
@@ -31524,6 +31525,7 @@ struct AppModeCoordinator_t54E44F018BE74D6645549E78B35BBE0032EBD8B2  : public Mo
 	DormVisionModule_tC4A28CBA149050571A4BC93BB408A7B7E42942B6* ____dormVisionModule;
 	LidarMeshController_t15291E7A8F728AC421C6CB2E82DABA27C97959EB* ____lidarMeshController;
 	ArCoreDepthMeshController_tA84005A50D44AEA67C3FEBCF4FEB30E3DC05F513* ____androidDepthController;
+	ArOcclusionConfigurator_t8ECDE876CB8FF36227FBA2F15146E9409CECE985* ____occlusionConfigurator;
 	int32_t ____currentMode;
 	Nullable_1_tB733A71DF6213ABFE8FB88DA02D499B473DEF61D ____queuedMode;
 	bool ____arBaseReady;
@@ -31600,6 +31602,7 @@ struct ArQrEasterEggController_t90B1840664CDBDE13E68CD27F5EE344FEBFA2014  : publ
 	List_1_t0754071572EFE7A5C92A59495D2524FC935364E3* ____raycastHits;
 	ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* ____lumaCopyBuffer;
 	int32_t ____isDecoding;
+	bool ____isDisposed;
 	float ____nextScanTime;
 	float ____cooldownUntil;
 	RuntimeObject* ____resultLock;
@@ -44550,9 +44553,9 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize8452 = { sizeof(AnchorManage
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8453;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize8453 = { sizeof(int32_t)+ sizeof(RuntimeObject), sizeof(int32_t), 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8454;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize8454 = { sizeof(U3CU3Ec__DisplayClass55_0_tF59CA2F998FF617067BCDAEA7EE8A6577167B197), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize8454 = { sizeof(U3CU3Ec__DisplayClass56_0_t7C072B10C929BF4721BBBD1D9F3FFDAE9E0B8B11), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8455;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize8455 = { sizeof(U3CLoadAndActivateAct02RoutineU3Ed__63_tB061E05BD7973CEF66EA06ABE6D2F3C0581B68C6), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize8455 = { sizeof(U3CLoadAndActivateAct02RoutineU3Ed__64_t553C634E95770B4D689E202C8085C23774B1F2D3), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8456;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize8456 = { sizeof(AppModeCoordinator_t54E44F018BE74D6645549E78B35BBE0032EBD8B2), -1, sizeof(AppModeCoordinator_t54E44F018BE74D6645549E78B35BBE0032EBD8B2_StaticFields), 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8457;
@@ -45450,7 +45453,7 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize8902 = { sizeof(U3CU3Ec_tE05
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8903;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize8903 = { sizeof(TargetLockController_tADDD2583B89E9BC91E674D69306ED52017C7D939), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8904;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize8904 = { sizeof(U3CU3Ec__DisplayClass20_0_t097FC8075D0E9361E619C796F0EE8A758CFC2759), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize8904 = { sizeof(U3CU3Ec__DisplayClass23_0_t77FD26106A7312A26A8D87B60A9A51DE256EBC60), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8905;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize8905 = { sizeof(ArQrEasterEggController_t90B1840664CDBDE13E68CD27F5EE344FEBFA2014), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8906;
@@ -45536,7 +45539,7 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize8945 = { sizeof(PartCatalogF
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8946;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize8946 = { sizeof(PartCatalogDatabase_t494B04A891E1100E9E9ABC67C169D55436D7AAF9), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8947;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize8947 = { sizeof(U3CU3Ec__DisplayClass20_0_t8036CF2F9AF0EF943D734DB137267F137C9044B0), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize8947 = { sizeof(U3CU3Ec__DisplayClass24_0_tA0C821CC8E5E3295D97A6CF2B1DD0E9174DF5104), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8948;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize8948 = { sizeof(ARFoundationFrameSource_t1F6024743679201536D868129DDB3AA51DF34DF9), -1, 0, 0 };
 extern const Il2CppTypeDefinitionSizes g_typeDefinitionSize8949;

@@ -39,6 +39,10 @@ struct IosOnnxBridgeContext {
     std::atomic<bool> busy{false};
     std::atomic<bool> disposed{false};
 
+    // 预分配复用推理缓冲，消除每帧 5~8MB 堆 malloc/free 引起的 iOS Jetsam OOM 闪退
+    std::vector<float> inputScratch;
+    std::vector<uint8_t> rgbaScratch;
+
     std::mutex resultMutex;
     std::vector<float> pendingPacked;
     bool hasPending = false;
@@ -85,7 +89,8 @@ static void PreprocessRgbaLetterbox(
     outPadY = (kInputSize - resizedH) * 0.5f;
 
     const int plane = kInputSize * kInputSize;
-    std::fill(outNchw, outNchw + 3 * plane, 0.0f);
+    constexpr float kPadValue = 114.0f / 255.0f;
+    std::fill(outNchw, outNchw + 3 * plane, kPadValue);
 
     float invScale = 1.0f / std::max(1e-5f, outScale);
     int dstXStart = std::max(0, static_cast<int>(std::floor(outPadX)));
@@ -258,15 +263,16 @@ void* DV_OnnxCreate(const char* modelPathUtf8, const char* acceleratorUtf8, int 
 
     try {
         auto* ctx = new IosOnnxBridgeContext();
+        ctx->inputScratch.resize(3 * kInputSize * kInputSize, 114.0f / 255.0f);
         ctx->env.reset(new Ort::Env(ORT_LOGGING_LEVEL_WARNING, "DormVisionIos"));
 
         Ort::SessionOptions opts;
         opts.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
-        opts.SetIntraOpNumThreads(std::max(1, threads));
+        opts.SetIntraOpNumThreads(std::max(1, std::min(threads, 2)));
 
         std::string accel = acceleratorUtf8 ? acceleratorUtf8 : "auto";
         if (accel != "cpu") {
-            uint32_t coremlFlags = COREML_FLAG_CREATE_MLPROGRAM | COREML_FLAG_ONLY_ENABLE_DEVICE_WITH_ANE;
+            uint32_t coremlFlags = COREML_FLAG_ONLY_ENABLE_DEVICE_WITH_ANE;
             OrtStatus* status = OrtSessionOptionsAppendExecutionProvider_CoreML(opts, coremlFlags);
             if (status == nullptr) {
                 ctx->backendName = "coreml";
@@ -278,7 +284,16 @@ void* DV_OnnxCreate(const char* modelPathUtf8, const char* acceleratorUtf8, int 
             }
         }
 
-        ctx->session.reset(new Ort::Session(*ctx->env, modelPathUtf8, opts));
+        try {
+            ctx->session.reset(new Ort::Session(*ctx->env, modelPathUtf8, opts));
+        } catch (const Ort::Exception& coremlErr) {
+            NSLog(@"[DormVisionIosOnnx] CoreML session failed (%s), retrying CPU...", coremlErr.what());
+            Ort::SessionOptions cpuOpts;
+            cpuOpts.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
+            cpuOpts.SetIntraOpNumThreads(std::max(1, std::min(threads, 2)));
+            ctx->backendName = "cpu";
+            ctx->session.reset(new Ort::Session(*ctx->env, modelPathUtf8, cpuOpts));
+        }
 
         Ort::AllocatorWithDefaultOptions allocator;
         auto inName = ctx->session->GetInputNameAllocated(0, allocator);
@@ -349,7 +364,10 @@ bool DV_OnnxSubmitRgba(
     }
 
     size_t byteLen = static_cast<size_t>(width) * static_cast<size_t>(height) * 4;
-    auto frameCopy = std::make_shared<std::vector<uint8_t>>(rgbaBytes, rgbaBytes + byteLen);
+    if (ctx->rgbaScratch.size() != byteLen) {
+        ctx->rgbaScratch.resize(byteLen);
+    }
+    std::memcpy(ctx->rgbaScratch.data(), rgbaBytes, byteLen);
 
     dispatch_async(ctx->queue, ^{
         if (ctx->disposed.load() || !ctx->session) {
@@ -359,16 +377,14 @@ bool DV_OnnxSubmitRgba(
 
         try {
             CFAbsoluteTime t0 = CFAbsoluteTimeGetCurrent();
-            std::vector<float> inputData(3 * kInputSize * kInputSize);
-
             float scale = 1.0f, padX = 0.0f, padY = 0.0f;
             int uprightW = width, uprightH = height;
             PreprocessRgbaLetterbox(
-                frameCopy->data(),
+                ctx->rgbaScratch.data(),
                 width,
                 height,
                 rotationDeg,
-                inputData.data(),
+                ctx->inputScratch.data(),
                 scale,
                 padX,
                 padY,
@@ -380,8 +396,8 @@ bool DV_OnnxSubmitRgba(
             Ort::MemoryInfo memInfo = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
             Ort::Value inputTensor = Ort::Value::CreateTensor<float>(
                 memInfo,
-                inputData.data(),
-                inputData.size(),
+                ctx->inputScratch.data(),
+                ctx->inputScratch.size(),
                 inputShape.data(),
                 inputShape.size());
 
