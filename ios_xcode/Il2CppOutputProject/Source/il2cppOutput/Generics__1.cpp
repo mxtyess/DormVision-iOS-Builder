@@ -212,6 +212,7 @@ struct Action_1_t00ADACA2B5125FAA84D2C9FBFE3B5C08D8910756;
 struct Action_1_t314FCCD238DBEE057C062D2366E1D5CCC90FE94D;
 struct Action_1_t2C0C257756F2A1C54F235201B24036E303360F82;
 struct Action_1_t21EA33523F691BABEB9BCB0E487E8C00D8AC760A;
+struct Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09;
 struct Action_1_t11340E5174173030E076A75316E18A395082F8A5;
 struct Action_1_t54327BAFA15E24E002EFAE48D1AFFC020D368735;
 struct Action_1_tE3E0B091088607877804833E23BFDBBF5594B830;
@@ -249,6 +250,7 @@ struct Action_1_t981ADB3D546655C41CBF61B0CB6DC0A30B7BB98A;
 struct Action_1_t03C47695F2E31A2B9315DE8DD95A98792571373F;
 struct Action_1_t3E204FA623329DFBFF10BB7E8E724E7921C2DB19;
 struct Action_1_t2974829CC118371AF97C30C597A8363F0911AAC0;
+struct Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6;
 struct Action_1_tB1EB0DCD1BFE828AAA424E10C8658FA0EC80D1A5;
 struct Action_1_t3BF302B6415E5D57439BB7D0DC24EE7F49A5E269;
 struct Action_1_t1858D4080123E1E76BDE359A376C07EB9404A8AD;
@@ -289,9 +291,9 @@ struct Action_1_t93D9ECEA7055ECFE152198CB2BD3C91F0A54B4BF;
 struct Action_1_t1953259FFC626CB4D1EB46D608F3222477CCA6D7;
 struct Action_1_tB0037EB63A784B363B381F64BD4D0E1EB6D88FD6;
 struct Action_1_t9544EB93A9EF3B557A4A37F89E5E5CDF670EDF3A;
-struct Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C;
+struct Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218;
 struct Action_1_t92C5FDA781FC11766BA810CAA0C836E80A7FFE4C;
-struct Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593;
+struct Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14;
 struct Action_1_t63C14690DE5E5985E7898C26EBF478FFBE996793;
 struct Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A;
 struct Action_1_t3104132B6015C879F4B3C59428F1B9C5DAAE0FD3;
@@ -306,15 +308,12 @@ struct Action_1_t6D124A477E5E3FD5B555CC9234918A2430E765EE;
 struct Action_1_t3CA76D608A67A30E535C626537063BAF8FE972D0;
 struct Action_1_t42ADFE3801D27254F622BE4C06E4F1091DE42AFA;
 struct Action_1_t05F6A7FC9FBB588EC4A828E23375838E340354CB;
-struct Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843;
-struct Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04;
 struct BasicNode_1_t7B4D545DCD6949B2E1C85D63DF038E44602F7DDB;
 struct Dictionary_2_t645C7B1DAE2D839B52A5E387C165CE13D5465B00;
 struct Dictionary_2_t6682243BDABA638FCBE4F1D9875B5B1455A7686E;
 struct Dictionary_2_t96E118783FA125640B6CD73897A2FE2B787E0AB4;
 struct Dictionary_2_t4055F6540F36F21F9FEDAFB92D8E0089B38EBBC8;
 struct Func_2_t2A7432CC4F64D0DF6D8629208B154CF139B39AF2;
-struct IEnumerable_1_tCE758D940790D6D0D56B457E522C195F8C413AF2;
 struct IEqualityComparer_1_t3307DD9AF9B2FB6D29369AE34FAC79516C04F489;
 struct KeyCollection_t8D7FCBFDDB4E14C018E769CADFA5BB4C4EE4798D;
 struct List_1_t60F39D768DAD2345527AD3EE73FAB2667DF4F260;
@@ -647,6 +646,11 @@ struct ValueTuple_2_tC3717D4552EE1E5FC27BFBA3F5155741BC04557A
 {
 	RuntimeObject* ___Item1;
 	RuntimeObject* ___Item2;
+};
+struct ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33 
+{
+	RuntimeObject* ___Item1;
+	float ___Item2;
 };
 struct ARAnchorsChangedEventArgs_t755E6208C84304CAC448C133B0A8660CD5750A75 
 {
@@ -1497,24 +1501,6 @@ struct TrackableId_t49EAE8AA4B9584E314518723DC22B66496D47AD7
 	uint64_t ___m_SubId1;
 	uint64_t ___m_SubId2;
 };
-struct TreeItem_t6B0F84E487FB869A51E1DA4987183127271F4F90 
-{
-	int32_t ___U3CidU3Ek__BackingField;
-	int32_t ___U3CparentIdU3Ek__BackingField;
-	RuntimeObject* ___U3CchildrenIdsU3Ek__BackingField;
-};
-struct TreeItem_t6B0F84E487FB869A51E1DA4987183127271F4F90_marshaled_pinvoke
-{
-	int32_t ___U3CidU3Ek__BackingField;
-	int32_t ___U3CparentIdU3Ek__BackingField;
-	RuntimeObject* ___U3CchildrenIdsU3Ek__BackingField;
-};
-struct TreeItem_t6B0F84E487FB869A51E1DA4987183127271F4F90_marshaled_com
-{
-	int32_t ___U3CidU3Ek__BackingField;
-	int32_t ___U3CparentIdU3Ek__BackingField;
-	RuntimeObject* ___U3CchildrenIdsU3Ek__BackingField;
-};
 struct UIntPtr_t 
 {
 	void* ____pointer;
@@ -1897,6 +1883,24 @@ struct Exception_t_marshaled_com
 	Il2CppSafeArray* ___native_trace_ips;
 	int32_t ___caught_in_unmanaged;
 };
+struct ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19 
+{
+	String_t* ___Name;
+	Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* ___Mesh;
+	Matrix4x4_tDB70CF134A14BA38190C59AA700BCE10E2AED3E6 ___TransformMatrix;
+};
+struct ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19_marshaled_pinvoke
+{
+	char* ___Name;
+	Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* ___Mesh;
+	Matrix4x4_tDB70CF134A14BA38190C59AA700BCE10E2AED3E6 ___TransformMatrix;
+};
+struct ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19_marshaled_com
+{
+	Il2CppChar* ___Name;
+	Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* ___Mesh;
+	Matrix4x4_tDB70CF134A14BA38190C59AA700BCE10E2AED3E6 ___TransformMatrix;
+};
 struct FontFeatureLookupFlags_t2000121BA341A3CAE5E0D4FAC6AA4378FE14AE1B 
 {
 	int32_t ___value__;
@@ -2255,15 +2259,15 @@ struct Repeat_tC0330B75B12D24B063BA5151AF3BB73B85D8B840
 {
 	int32_t ___value__;
 };
-struct ScanExceptionType_tAC4FECE39FD17A33D83D25303ED6F0CAC7FF0975 
+struct ScanExceptionType_t6CB90ABA520CE52E4464B1F26294378309FAD8FE 
 {
 	int32_t ___value__;
 };
-struct SelfCheckItem_t5AD21D796DB6B4A514BF4D4C5A3A557608464FA2 
+struct SelfCheckItem_t2B393FE54B52ACA4FF52E51EB72AAF8B556B1211 
 {
 	int32_t ___value__;
 };
-struct SelfCheckStatus_t7F31C2EAD337D2EF31A45631B19A1B71706EBB69 
+struct SelfCheckStatus_t98920D3DE74512120732CC824855777C667984AE 
 {
 	int32_t ___value__;
 };
@@ -2325,21 +2329,6 @@ struct TrackingOriginModeFlags_t04723708FB00785CE6A9CDECBB4501ADAB612C4F
 struct TrackingState_t5487241B6888BB15D8448EBBC640835A011DBBC2 
 {
 	int32_t ___value__;
-};
-struct TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839 
-{
-	TreeItem_t6B0F84E487FB869A51E1DA4987183127271F4F90 ___item;
-	int32_t ___depth;
-};
-struct TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839_marshaled_pinvoke
-{
-	TreeItem_t6B0F84E487FB869A51E1DA4987183127271F4F90_marshaled_pinvoke ___item;
-	int32_t ___depth;
-};
-struct TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839_marshaled_com
-{
-	TreeItem_t6B0F84E487FB869A51E1DA4987183127271F4F90_marshaled_com ___item;
-	int32_t ___depth;
 };
 struct TypeCode_tBEF9BE86C8BCF5A6B82F3381219738D27804EF79 
 {
@@ -2416,25 +2405,7 @@ struct NativeArray_1_t46E4B6981B62F7D19E51BF9D016F70EF81863612
 	int32_t ___m_Length;
 	int32_t ___m_AllocatorLabel;
 };
-struct NativeArray_1_tA833EB7E3E1C9AF82C37976AD964B8D4BAC38B2C 
-{
-	void* ___m_Buffer;
-	int32_t ___m_Length;
-	int32_t ___m_AllocatorLabel;
-};
-struct NativeArray_1_t6D4C2D5161FC101BAF06059CD9414A2153CCC2A0 
-{
-	void* ___m_Buffer;
-	int32_t ___m_Length;
-	int32_t ___m_AllocatorLabel;
-};
 struct NativeArray_1_t61CE5FDEC6BB75218352153E78207800402C1149 
-{
-	void* ___m_Buffer;
-	int32_t ___m_Length;
-	int32_t ___m_AllocatorLabel;
-};
-struct NativeArray_1_t033CD013BF2CA1D8A5909650F2E75960C527E638 
 {
 	void* ___m_Buffer;
 	int32_t ___m_Length;
@@ -2447,12 +2418,6 @@ struct NativeArray_1_t7A26520FDE477098D7B2CC8D14E778889D50A15E
 	int32_t ___m_AllocatorLabel;
 };
 struct NativeArray_1_t275C00CC374DEA66C69B3BB3992116F315A8E934 
-{
-	void* ___m_Buffer;
-	int32_t ___m_Length;
-	int32_t ___m_AllocatorLabel;
-};
-struct NativeArray_1_t97E2BFD61E13EEF2CDE34A313415FAD03AB993FD 
 {
 	void* ___m_Buffer;
 	int32_t ___m_Length;
@@ -3232,37 +3197,37 @@ struct ResourceHandle_t0B9B0555328A08152F1EDA2BE4024446D670531A
 	uint32_t ___m_Value;
 	int32_t ___U3CtypeU3Ek__BackingField;
 };
-struct ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B 
+struct ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE 
 {
 	int32_t ___exceptionType;
 	bool ___raised;
 	String_t* ___detail;
 };
-struct ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B_marshaled_pinvoke
+struct ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE_marshaled_pinvoke
 {
 	int32_t ___exceptionType;
 	int32_t ___raised;
 	char* ___detail;
 };
-struct ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B_marshaled_com
+struct ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE_marshaled_com
 {
 	int32_t ___exceptionType;
 	int32_t ___raised;
 	Il2CppChar* ___detail;
 };
-struct SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D 
+struct SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073 
 {
 	int32_t ___item;
 	int32_t ___status;
 	String_t* ___detail;
 };
-struct SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D_marshaled_pinvoke
+struct SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073_marshaled_pinvoke
 {
 	int32_t ___item;
 	int32_t ___status;
 	char* ___detail;
 };
-struct SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D_marshaled_com
+struct SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073_marshaled_com
 {
 	int32_t ___item;
 	int32_t ___status;
@@ -3535,6 +3500,9 @@ struct Action_1_t2C0C257756F2A1C54F235201B24036E303360F82  : public MulticastDel
 struct Action_1_t21EA33523F691BABEB9BCB0E487E8C00D8AC760A  : public MulticastDelegate_t
 {
 };
+struct Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09  : public MulticastDelegate_t
+{
+};
 struct Action_1_t11340E5174173030E076A75316E18A395082F8A5  : public MulticastDelegate_t
 {
 };
@@ -3635,6 +3603,9 @@ struct Action_1_t3E204FA623329DFBFF10BB7E8E724E7921C2DB19  : public MulticastDel
 {
 };
 struct Action_1_t2974829CC118371AF97C30C597A8363F0911AAC0  : public MulticastDelegate_t
+{
+};
+struct Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6  : public MulticastDelegate_t
 {
 };
 struct Action_1_tB1EB0DCD1BFE828AAA424E10C8658FA0EC80D1A5  : public MulticastDelegate_t
@@ -3751,13 +3722,13 @@ struct Action_1_tB0037EB63A784B363B381F64BD4D0E1EB6D88FD6  : public MulticastDel
 struct Action_1_t9544EB93A9EF3B557A4A37F89E5E5CDF670EDF3A  : public MulticastDelegate_t
 {
 };
-struct Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C  : public MulticastDelegate_t
+struct Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218  : public MulticastDelegate_t
 {
 };
 struct Action_1_t92C5FDA781FC11766BA810CAA0C836E80A7FFE4C  : public MulticastDelegate_t
 {
 };
-struct Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593  : public MulticastDelegate_t
+struct Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14  : public MulticastDelegate_t
 {
 };
 struct Action_1_t63C14690DE5E5985E7898C26EBF478FFBE996793  : public MulticastDelegate_t
@@ -3794,9 +3765,6 @@ struct Action_1_t42ADFE3801D27254F622BE4C06E4F1091DE42AFA  : public MulticastDel
 {
 };
 struct Action_1_t05F6A7FC9FBB588EC4A828E23375838E340354CB  : public MulticastDelegate_t
-{
-};
-struct Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04  : public MulticastDelegate_t
 {
 };
 struct Enumerator_tB1F784FAF2FFA20550ACDB9773EA94D5D741808D 
@@ -4190,15 +4158,6 @@ struct StylePropertyValue_tED32F617FABE99611B213BFCF9D1D909E7F141C2_marshaled_co
 struct Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1  : public Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3
 {
 };
-struct TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4 
-{
-	NativeArray_1_tA833EB7E3E1C9AF82C37976AD964B8D4BAC38B2C ___transformedID;
-	NativeArray_1_tA833EB7E3E1C9AF82C37976AD964B8D4BAC38B2C ___parentID;
-	NativeArray_1_t6D4C2D5161FC101BAF06059CD9414A2153CCC2A0 ___localToWorldMatrices;
-	NativeArray_1_t97E2BFD61E13EEF2CDE34A313415FAD03AB993FD ___positions;
-	NativeArray_1_t033CD013BF2CA1D8A5909650F2E75960C527E638 ___rotations;
-	NativeArray_1_t97E2BFD61E13EEF2CDE34A313415FAD03AB993FD ___scales;
-};
 struct XREnvironmentProbe_tAA657FAB648E2599B519F9FD66A1CEED65034DD9 
 {
 	TrackableId_t49EAE8AA4B9584E314518723DC22B66496D47AD7 ___m_TrackableId;
@@ -4231,9 +4190,6 @@ struct Action_1_tB952E159C9AA77923ECB95116E7F5CDC67BF9FD9  : public MulticastDel
 {
 };
 struct Action_1_t01BBD70132EC9C777FD7A1202C563EB8CF818918  : public MulticastDelegate_t
-{
-};
-struct Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843  : public MulticastDelegate_t
 {
 };
 struct ArgumentNullException_t327031E412FAB2351B0022DD5DAD47E67E597129  : public ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263
@@ -20633,6 +20589,68 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m008CA5C95071EFA8BD9EF57
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
+void Action_1_Invoke_mDACF3AAE718084FEC793D2447C757628E5B103E8_Multicast(Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09* __this, ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33 ___0_obj, const RuntimeMethod* method)
+{
+	il2cpp_array_size_t length = __this->___delegates->max_length;
+	Delegate_t** delegatesToInvoke = reinterpret_cast<Delegate_t**>(__this->___delegates->GetAddressAtUnchecked(0));
+	for (il2cpp_array_size_t i = 0; i < length; i++)
+	{
+		Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09* currentDelegate = reinterpret_cast<Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09*>(delegatesToInvoke[i]);
+		typedef void (*FunctionPointerType) (RuntimeObject*, ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33, const RuntimeMethod*);
+		((FunctionPointerType)currentDelegate->___invoke_impl)((Il2CppObject*)currentDelegate->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(currentDelegate->___method));
+	}
+}
+void Action_1_Invoke_mDACF3AAE718084FEC793D2447C757628E5B103E8_OpenInst(Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09* __this, ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33 ___0_obj, const RuntimeMethod* method)
+{
+	typedef void (*FunctionPointerType) (ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33, const RuntimeMethod*);
+	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
+}
+void Action_1_Invoke_mDACF3AAE718084FEC793D2447C757628E5B103E8_OpenStatic(Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09* __this, ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33 ___0_obj, const RuntimeMethod* method)
+{
+	typedef void (*FunctionPointerType) (ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33, const RuntimeMethod*);
+	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m34BDB63BAF82A2E848C31FB76471712F0D3903D7_gshared (Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
+{
+	__this->___method_ptr = (intptr_t)il2cpp_codegen_get_method_pointer((RuntimeMethod*)___1_method);
+	__this->___method = ___1_method;
+	__this->___m_target = ___0_object;
+	Il2CppCodeGenWriteBarrier((void**)(&__this->___m_target), (void*)___0_object);
+	int parameterCount = il2cpp_codegen_method_parameter_count((RuntimeMethod*)___1_method);
+	__this->___method_code = (intptr_t)__this;
+	if (MethodIsStatic((RuntimeMethod*)___1_method))
+	{
+		bool isOpen = parameterCount == 1;
+		if (isOpen)
+			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_mDACF3AAE718084FEC793D2447C757628E5B103E8_OpenStatic;
+		else
+			{
+				__this->___invoke_impl = __this->___method_ptr;
+				__this->___method_code = (intptr_t)__this->___m_target;
+			}
+	}
+	else
+	{
+		if (___0_object == NULL)
+			il2cpp_codegen_raise_exception(il2cpp_codegen_get_argument_exception(NULL, "Delegate to an instance method cannot have null 'this'."), NULL);
+		__this->___invoke_impl = __this->___method_ptr;
+		__this->___method_code = (intptr_t)__this->___m_target;
+	}
+	__this->___extra_arg = (intptr_t)&Action_1_Invoke_mDACF3AAE718084FEC793D2447C757628E5B103E8_Multicast;
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_mDACF3AAE718084FEC793D2447C757628E5B103E8_gshared (Action_1_t8EB109E732BEFC0DB5D59921BD8A7EB4564D5D09* __this, ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33 ___0_obj, const RuntimeMethod* method) 
+{
+	typedef void (*FunctionPointerType) (RuntimeObject*, ValueTuple_2_t9E1CBCEC084647867B410B3732DA4AF1A958BC33, const RuntimeMethod*);
+	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
 void Action_1_Invoke_m57FD5CB3404C3EB29BBB1E1CA8AAB892DB20D5B4_Multicast(Action_1_t11340E5174173030E076A75316E18A395082F8A5* __this, ARAnchorsChangedEventArgs_t755E6208C84304CAC448C133B0A8660CD5750A75 ___0_obj, const RuntimeMethod* method)
 {
 	il2cpp_array_size_t length = __this->___delegates->max_length;
@@ -22917,6 +22935,68 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mFDF8ECE2071356C001EA99C3
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m263A60644F69185498F5F28704AF2950DF4CA30B_gshared (Action_1_t2974829CC118371AF97C30C597A8363F0911AAC0* __this, EventSummary_t31935454DDEA856AAB8A89E8D43BFA3AAC16819C ___0_obj, const RuntimeMethod* method) 
 {
 	typedef void (*FunctionPointerType) (RuntimeObject*, EventSummary_t31935454DDEA856AAB8A89E8D43BFA3AAC16819C, const RuntimeMethod*);
+	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+void Action_1_Invoke_mA9750ABB2BCF21CD1A9D637B0089843647E185DE_Multicast(Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6* __this, ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19 ___0_obj, const RuntimeMethod* method)
+{
+	il2cpp_array_size_t length = __this->___delegates->max_length;
+	Delegate_t** delegatesToInvoke = reinterpret_cast<Delegate_t**>(__this->___delegates->GetAddressAtUnchecked(0));
+	for (il2cpp_array_size_t i = 0; i < length; i++)
+	{
+		Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6* currentDelegate = reinterpret_cast<Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6*>(delegatesToInvoke[i]);
+		typedef void (*FunctionPointerType) (RuntimeObject*, ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19, const RuntimeMethod*);
+		((FunctionPointerType)currentDelegate->___invoke_impl)((Il2CppObject*)currentDelegate->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(currentDelegate->___method));
+	}
+}
+void Action_1_Invoke_mA9750ABB2BCF21CD1A9D637B0089843647E185DE_OpenInst(Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6* __this, ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19 ___0_obj, const RuntimeMethod* method)
+{
+	typedef void (*FunctionPointerType) (ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19, const RuntimeMethod*);
+	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
+}
+void Action_1_Invoke_mA9750ABB2BCF21CD1A9D637B0089843647E185DE_OpenStatic(Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6* __this, ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19 ___0_obj, const RuntimeMethod* method)
+{
+	typedef void (*FunctionPointerType) (ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19, const RuntimeMethod*);
+	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m15D27D8BC28F6D587EE784A23E48F027E93DF25F_gshared (Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
+{
+	__this->___method_ptr = (intptr_t)il2cpp_codegen_get_method_pointer((RuntimeMethod*)___1_method);
+	__this->___method = ___1_method;
+	__this->___m_target = ___0_object;
+	Il2CppCodeGenWriteBarrier((void**)(&__this->___m_target), (void*)___0_object);
+	int parameterCount = il2cpp_codegen_method_parameter_count((RuntimeMethod*)___1_method);
+	__this->___method_code = (intptr_t)__this;
+	if (MethodIsStatic((RuntimeMethod*)___1_method))
+	{
+		bool isOpen = parameterCount == 1;
+		if (isOpen)
+			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_mA9750ABB2BCF21CD1A9D637B0089843647E185DE_OpenStatic;
+		else
+			{
+				__this->___invoke_impl = __this->___method_ptr;
+				__this->___method_code = (intptr_t)__this->___m_target;
+			}
+	}
+	else
+	{
+		if (___0_object == NULL)
+			il2cpp_codegen_raise_exception(il2cpp_codegen_get_argument_exception(NULL, "Delegate to an instance method cannot have null 'this'."), NULL);
+		__this->___invoke_impl = __this->___method_ptr;
+		__this->___method_code = (intptr_t)__this->___m_target;
+	}
+	__this->___extra_arg = (intptr_t)&Action_1_Invoke_mA9750ABB2BCF21CD1A9D637B0089843647E185DE_Multicast;
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_mA9750ABB2BCF21CD1A9D637B0089843647E185DE_gshared (Action_1_t59E4E5EBA51507ED0AC586B7E5F7AECC0C77C2A6* __this, ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19 ___0_obj, const RuntimeMethod* method) 
+{
+	typedef void (*FunctionPointerType) (RuntimeObject*, ExportableMeshEntry_tF5F2DE20DDBA41B32E42BBC2F655BEAA94D0DE19, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
 #ifdef __clang__
@@ -25390,28 +25470,28 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m6B2D1082803A5D82DD36A34
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-void Action_1_Invoke_m8D74BB5279AECB585E519B9447213CAAC68FE6E0_Multicast(Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C* __this, ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B ___0_obj, const RuntimeMethod* method)
+void Action_1_Invoke_m8FB7A3AD1FEC8509E45006CB446734567323DE63_Multicast(Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218* __this, ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE ___0_obj, const RuntimeMethod* method)
 {
 	il2cpp_array_size_t length = __this->___delegates->max_length;
 	Delegate_t** delegatesToInvoke = reinterpret_cast<Delegate_t**>(__this->___delegates->GetAddressAtUnchecked(0));
 	for (il2cpp_array_size_t i = 0; i < length; i++)
 	{
-		Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C* currentDelegate = reinterpret_cast<Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C*>(delegatesToInvoke[i]);
-		typedef void (*FunctionPointerType) (RuntimeObject*, ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B, const RuntimeMethod*);
+		Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218* currentDelegate = reinterpret_cast<Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218*>(delegatesToInvoke[i]);
+		typedef void (*FunctionPointerType) (RuntimeObject*, ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE, const RuntimeMethod*);
 		((FunctionPointerType)currentDelegate->___invoke_impl)((Il2CppObject*)currentDelegate->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(currentDelegate->___method));
 	}
 }
-void Action_1_Invoke_m8D74BB5279AECB585E519B9447213CAAC68FE6E0_OpenInst(Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C* __this, ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B ___0_obj, const RuntimeMethod* method)
+void Action_1_Invoke_m8FB7A3AD1FEC8509E45006CB446734567323DE63_OpenInst(Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218* __this, ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE ___0_obj, const RuntimeMethod* method)
 {
-	typedef void (*FunctionPointerType) (ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B, const RuntimeMethod*);
+	typedef void (*FunctionPointerType) (ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE, const RuntimeMethod*);
 	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
 }
-void Action_1_Invoke_m8D74BB5279AECB585E519B9447213CAAC68FE6E0_OpenStatic(Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C* __this, ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B ___0_obj, const RuntimeMethod* method)
+void Action_1_Invoke_m8FB7A3AD1FEC8509E45006CB446734567323DE63_OpenStatic(Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218* __this, ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE ___0_obj, const RuntimeMethod* method)
 {
-	typedef void (*FunctionPointerType) (ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B, const RuntimeMethod*);
+	typedef void (*FunctionPointerType) (ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE, const RuntimeMethod*);
 	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m883A6B8F0949F7F2E64AE7485CD15DB4C92C70BD_gshared (Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m4070B45773A2596CA4B1D4F19E3EF58865A801D3_gshared (Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
 {
 	__this->___method_ptr = (intptr_t)il2cpp_codegen_get_method_pointer((RuntimeMethod*)___1_method);
 	__this->___method = ___1_method;
@@ -25423,7 +25503,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m883A6B8F0949F7F2E64AE748
 	{
 		bool isOpen = parameterCount == 1;
 		if (isOpen)
-			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_m8D74BB5279AECB585E519B9447213CAAC68FE6E0_OpenStatic;
+			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_m8FB7A3AD1FEC8509E45006CB446734567323DE63_OpenStatic;
 		else
 			{
 				__this->___invoke_impl = __this->___method_ptr;
@@ -25437,11 +25517,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m883A6B8F0949F7F2E64AE748
 		__this->___invoke_impl = __this->___method_ptr;
 		__this->___method_code = (intptr_t)__this->___m_target;
 	}
-	__this->___extra_arg = (intptr_t)&Action_1_Invoke_m8D74BB5279AECB585E519B9447213CAAC68FE6E0_Multicast;
+	__this->___extra_arg = (intptr_t)&Action_1_Invoke_m8FB7A3AD1FEC8509E45006CB446734567323DE63_Multicast;
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m8D74BB5279AECB585E519B9447213CAAC68FE6E0_gshared (Action_1_t6629D61FB69734FE36DE6CFED97D60322B932E8C* __this, ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B ___0_obj, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m8FB7A3AD1FEC8509E45006CB446734567323DE63_gshared (Action_1_tEB1EE80C3856D932AD4960AD7ADA72A4EBE2B218* __this, ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE ___0_obj, const RuntimeMethod* method) 
 {
-	typedef void (*FunctionPointerType) (RuntimeObject*, ScanExceptionSignal_t4616425428966FD406A4CE5AD5A6F4C6FD58A22B, const RuntimeMethod*);
+	typedef void (*FunctionPointerType) (RuntimeObject*, ScanExceptionSignal_t78822B21FCB1B96FD52F9A2A54100A24A50934BE, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
 #ifdef __clang__
@@ -25514,28 +25594,28 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m2A7ED0C3F773820791EAA34
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-void Action_1_Invoke_m74835592965A6B438DC2B63B2C8774069CF0605A_Multicast(Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593* __this, SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D ___0_obj, const RuntimeMethod* method)
+void Action_1_Invoke_mD20B63960A7A6784CB3E61A5F64541FEA1B2311F_Multicast(Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14* __this, SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073 ___0_obj, const RuntimeMethod* method)
 {
 	il2cpp_array_size_t length = __this->___delegates->max_length;
 	Delegate_t** delegatesToInvoke = reinterpret_cast<Delegate_t**>(__this->___delegates->GetAddressAtUnchecked(0));
 	for (il2cpp_array_size_t i = 0; i < length; i++)
 	{
-		Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593* currentDelegate = reinterpret_cast<Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593*>(delegatesToInvoke[i]);
-		typedef void (*FunctionPointerType) (RuntimeObject*, SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D, const RuntimeMethod*);
+		Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14* currentDelegate = reinterpret_cast<Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14*>(delegatesToInvoke[i]);
+		typedef void (*FunctionPointerType) (RuntimeObject*, SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073, const RuntimeMethod*);
 		((FunctionPointerType)currentDelegate->___invoke_impl)((Il2CppObject*)currentDelegate->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(currentDelegate->___method));
 	}
 }
-void Action_1_Invoke_m74835592965A6B438DC2B63B2C8774069CF0605A_OpenInst(Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593* __this, SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D ___0_obj, const RuntimeMethod* method)
+void Action_1_Invoke_mD20B63960A7A6784CB3E61A5F64541FEA1B2311F_OpenInst(Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14* __this, SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073 ___0_obj, const RuntimeMethod* method)
 {
-	typedef void (*FunctionPointerType) (SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D, const RuntimeMethod*);
+	typedef void (*FunctionPointerType) (SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073, const RuntimeMethod*);
 	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
 }
-void Action_1_Invoke_m74835592965A6B438DC2B63B2C8774069CF0605A_OpenStatic(Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593* __this, SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D ___0_obj, const RuntimeMethod* method)
+void Action_1_Invoke_mD20B63960A7A6784CB3E61A5F64541FEA1B2311F_OpenStatic(Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14* __this, SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073 ___0_obj, const RuntimeMethod* method)
 {
-	typedef void (*FunctionPointerType) (SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D, const RuntimeMethod*);
+	typedef void (*FunctionPointerType) (SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073, const RuntimeMethod*);
 	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mDAD640F466E88A699F92202F6A03A8E1B82A52ED_gshared (Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m97A2E18D05111BBDC1518BAFC2368DFFB85044CE_gshared (Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
 {
 	__this->___method_ptr = (intptr_t)il2cpp_codegen_get_method_pointer((RuntimeMethod*)___1_method);
 	__this->___method = ___1_method;
@@ -25547,7 +25627,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mDAD640F466E88A699F92202F
 	{
 		bool isOpen = parameterCount == 1;
 		if (isOpen)
-			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_m74835592965A6B438DC2B63B2C8774069CF0605A_OpenStatic;
+			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_mD20B63960A7A6784CB3E61A5F64541FEA1B2311F_OpenStatic;
 		else
 			{
 				__this->___invoke_impl = __this->___method_ptr;
@@ -25561,11 +25641,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mDAD640F466E88A699F92202F
 		__this->___invoke_impl = __this->___method_ptr;
 		__this->___method_code = (intptr_t)__this->___m_target;
 	}
-	__this->___extra_arg = (intptr_t)&Action_1_Invoke_m74835592965A6B438DC2B63B2C8774069CF0605A_Multicast;
+	__this->___extra_arg = (intptr_t)&Action_1_Invoke_mD20B63960A7A6784CB3E61A5F64541FEA1B2311F_Multicast;
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m74835592965A6B438DC2B63B2C8774069CF0605A_gshared (Action_1_t66EC21EFC95AFADEFE915C18C7BEC22D27B99593* __this, SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D ___0_obj, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_mD20B63960A7A6784CB3E61A5F64541FEA1B2311F_gshared (Action_1_t7D9FB3DC1D5295EDCF5BB4CC5D16DBE39C4FCD14* __this, SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073 ___0_obj, const RuntimeMethod* method) 
 {
-	typedef void (*FunctionPointerType) (RuntimeObject*, SelfCheckReport_t3E592645A8EC34551645E9E3214DD8ECAC46715D, const RuntimeMethod*);
+	typedef void (*FunctionPointerType) (RuntimeObject*, SelfCheckReport_t18FA6ECFDBC84DF19E088B67010ADEAD414E9073, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
 #ifdef __clang__
@@ -26434,130 +26514,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mE69EF7642D4840F2095C4588
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m604FD4DB9EADE3BD6B11AD7740D31F54E7B88CBE_gshared (Action_1_t05F6A7FC9FBB588EC4A828E23375838E340354CB* __this, TimerState_t82C7C29B095D6ACDC06AC172C269E9D5F0508ECE ___0_obj, const RuntimeMethod* method) 
 {
 	typedef void (*FunctionPointerType) (RuntimeObject*, TimerState_t82C7C29B095D6ACDC06AC172C269E9D5F0508ECE, const RuntimeMethod*);
-	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
-}
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
-#ifdef __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Winvalid-offsetof"
-#pragma clang diagnostic ignored "-Wunused-variable"
-#endif
-void Action_1_Invoke_mC250EE59AD804CF402379EF989A41570DEF138B5_Multicast(Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843* __this, TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4 ___0_obj, const RuntimeMethod* method)
-{
-	il2cpp_array_size_t length = __this->___delegates->max_length;
-	Delegate_t** delegatesToInvoke = reinterpret_cast<Delegate_t**>(__this->___delegates->GetAddressAtUnchecked(0));
-	for (il2cpp_array_size_t i = 0; i < length; i++)
-	{
-		Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843* currentDelegate = reinterpret_cast<Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843*>(delegatesToInvoke[i]);
-		typedef void (*FunctionPointerType) (RuntimeObject*, TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4, const RuntimeMethod*);
-		((FunctionPointerType)currentDelegate->___invoke_impl)((Il2CppObject*)currentDelegate->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(currentDelegate->___method));
-	}
-}
-void Action_1_Invoke_mC250EE59AD804CF402379EF989A41570DEF138B5_OpenInst(Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843* __this, TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4 ___0_obj, const RuntimeMethod* method)
-{
-	typedef void (*FunctionPointerType) (TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4, const RuntimeMethod*);
-	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
-}
-void Action_1_Invoke_mC250EE59AD804CF402379EF989A41570DEF138B5_OpenStatic(Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843* __this, TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4 ___0_obj, const RuntimeMethod* method)
-{
-	typedef void (*FunctionPointerType) (TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4, const RuntimeMethod*);
-	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
-}
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mBA7074B888D89362DA11D8D346D376369DBBCF73_gshared (Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
-{
-	__this->___method_ptr = (intptr_t)il2cpp_codegen_get_method_pointer((RuntimeMethod*)___1_method);
-	__this->___method = ___1_method;
-	__this->___m_target = ___0_object;
-	Il2CppCodeGenWriteBarrier((void**)(&__this->___m_target), (void*)___0_object);
-	int parameterCount = il2cpp_codegen_method_parameter_count((RuntimeMethod*)___1_method);
-	__this->___method_code = (intptr_t)__this;
-	if (MethodIsStatic((RuntimeMethod*)___1_method))
-	{
-		bool isOpen = parameterCount == 1;
-		if (isOpen)
-			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_mC250EE59AD804CF402379EF989A41570DEF138B5_OpenStatic;
-		else
-			{
-				__this->___invoke_impl = __this->___method_ptr;
-				__this->___method_code = (intptr_t)__this->___m_target;
-			}
-	}
-	else
-	{
-		if (___0_object == NULL)
-			il2cpp_codegen_raise_exception(il2cpp_codegen_get_argument_exception(NULL, "Delegate to an instance method cannot have null 'this'."), NULL);
-		__this->___invoke_impl = __this->___method_ptr;
-		__this->___method_code = (intptr_t)__this->___m_target;
-	}
-	__this->___extra_arg = (intptr_t)&Action_1_Invoke_mC250EE59AD804CF402379EF989A41570DEF138B5_Multicast;
-}
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_mC250EE59AD804CF402379EF989A41570DEF138B5_gshared (Action_1_t66F20A50678273BCDE80B6C298A6521516E5D843* __this, TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4 ___0_obj, const RuntimeMethod* method) 
-{
-	typedef void (*FunctionPointerType) (RuntimeObject*, TransformDispatchData_tDD80F62146EC1E25A25FD4C562BED0C52731E1B4, const RuntimeMethod*);
-	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
-}
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
-#ifdef __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Winvalid-offsetof"
-#pragma clang diagnostic ignored "-Wunused-variable"
-#endif
-void Action_1_Invoke_m69452CD63505B4127FDC2F09731CD31E5D108250_Multicast(Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04* __this, TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839 ___0_obj, const RuntimeMethod* method)
-{
-	il2cpp_array_size_t length = __this->___delegates->max_length;
-	Delegate_t** delegatesToInvoke = reinterpret_cast<Delegate_t**>(__this->___delegates->GetAddressAtUnchecked(0));
-	for (il2cpp_array_size_t i = 0; i < length; i++)
-	{
-		Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04* currentDelegate = reinterpret_cast<Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04*>(delegatesToInvoke[i]);
-		typedef void (*FunctionPointerType) (RuntimeObject*, TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839, const RuntimeMethod*);
-		((FunctionPointerType)currentDelegate->___invoke_impl)((Il2CppObject*)currentDelegate->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(currentDelegate->___method));
-	}
-}
-void Action_1_Invoke_m69452CD63505B4127FDC2F09731CD31E5D108250_OpenInst(Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04* __this, TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839 ___0_obj, const RuntimeMethod* method)
-{
-	typedef void (*FunctionPointerType) (TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839, const RuntimeMethod*);
-	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
-}
-void Action_1_Invoke_m69452CD63505B4127FDC2F09731CD31E5D108250_OpenStatic(Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04* __this, TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839 ___0_obj, const RuntimeMethod* method)
-{
-	typedef void (*FunctionPointerType) (TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839, const RuntimeMethod*);
-	((FunctionPointerType)__this->___method_ptr)(___0_obj, method);
-}
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mA97A8B991C28203CA6813D1AD44B9D2DE3391233_gshared (Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) 
-{
-	__this->___method_ptr = (intptr_t)il2cpp_codegen_get_method_pointer((RuntimeMethod*)___1_method);
-	__this->___method = ___1_method;
-	__this->___m_target = ___0_object;
-	Il2CppCodeGenWriteBarrier((void**)(&__this->___m_target), (void*)___0_object);
-	int parameterCount = il2cpp_codegen_method_parameter_count((RuntimeMethod*)___1_method);
-	__this->___method_code = (intptr_t)__this;
-	if (MethodIsStatic((RuntimeMethod*)___1_method))
-	{
-		bool isOpen = parameterCount == 1;
-		if (isOpen)
-			__this->___invoke_impl = (intptr_t)&Action_1_Invoke_m69452CD63505B4127FDC2F09731CD31E5D108250_OpenStatic;
-		else
-			{
-				__this->___invoke_impl = __this->___method_ptr;
-				__this->___method_code = (intptr_t)__this->___m_target;
-			}
-	}
-	else
-	{
-		if (___0_object == NULL)
-			il2cpp_codegen_raise_exception(il2cpp_codegen_get_argument_exception(NULL, "Delegate to an instance method cannot have null 'this'."), NULL);
-		__this->___invoke_impl = __this->___method_ptr;
-		__this->___method_code = (intptr_t)__this->___m_target;
-	}
-	__this->___extra_arg = (intptr_t)&Action_1_Invoke_m69452CD63505B4127FDC2F09731CD31E5D108250_Multicast;
-}
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m69452CD63505B4127FDC2F09731CD31E5D108250_gshared (Action_1_t783CF83DDE1C60DB1814C4B881252AA009429F04* __this, TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839 ___0_obj, const RuntimeMethod* method) 
-{
-	typedef void (*FunctionPointerType) (RuntimeObject*, TreeViewItemWrapper_t4475B9923345B2D51C29E1E5285A4F92FA65C839, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
 #ifdef __clang__

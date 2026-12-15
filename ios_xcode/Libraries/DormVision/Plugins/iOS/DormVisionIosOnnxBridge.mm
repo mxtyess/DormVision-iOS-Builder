@@ -15,7 +15,6 @@
 namespace {
 
 constexpr int kInputSize = 640;
-constexpr int kNumClasses = 80;
 constexpr float kIouThreshold = 0.45f;
 constexpr int kMaxDetections = 12;
 
@@ -34,6 +33,7 @@ struct IosOnnxBridgeContext {
     std::string inputName;
     std::string outputName;
     std::string backendName = "cpu";
+    std::atomic<int> detectedNumClasses{0};
 
     dispatch_queue_t queue = nullptr;
     std::atomic<bool> busy{false};
@@ -132,12 +132,57 @@ static std::vector<DetectionBox> DecodeYolo(
     float padY,
     int uprightW,
     int uprightH,
-    float minScore)
+    float minScore,
+    int* outNumClasses = nullptr)
 {
-    bool channelsFirst = (d1 == 84);
-    int numBoxes = channelsFirst ? d2 : d1;
+    if (!data || d1 <= 0 || d2 <= 0) return {};
+
+    // 1) End-to-End NMS-Free 格式：[1, N, 6|7] = [x1, y1, x2, y2, score, clsId]
+    if (d2 >= 6 && d2 <= 7 && d1 <= 2000) {
+        float maxCoord = 0.0f;
+        for (int i = 0; i < d1; ++i) {
+            const float* row = data + i * d2;
+            for (int j = 0; j < 4; ++j) {
+                float a = std::fabs(row[j]);
+                if (a > maxCoord) maxCoord = a;
+            }
+        }
+        float k = (maxCoord <= 1.5f) ? static_cast<float>(kInputSize) : 1.0f;
+
+        std::vector<DetectionBox> e2e;
+        e2e.reserve(32);
+        for (int i = 0; i < d1; ++i) {
+            const float* row = data + i * d2;
+            float score = row[4];
+            int clsId = static_cast<int>(std::lround(row[5]));
+            if (score < minScore || clsId < 0) continue;
+
+            float x1 = std::max(0.0f, std::min(1.0f, ((row[0] * k - padX) / scale) / uprightW));
+            float y1 = std::max(0.0f, std::min(1.0f, ((row[1] * k - padY) / scale) / uprightH));
+            float x2 = std::max(0.0f, std::min(1.0f, ((row[2] * k - padX) / scale) / uprightW));
+            float y2 = std::max(0.0f, std::min(1.0f, ((row[3] * k - padY) / scale) / uprightH));
+            if (x2 - x1 <= 0.01f || y2 - y1 <= 0.01f) continue;
+
+            e2e.push_back({clsId, score, x1, y1, x2, y2});
+        }
+        std::sort(e2e.begin(), e2e.end(), [](const DetectionBox& a, const DetectionBox& b) {
+            return a.score > b.score;
+        });
+        if (static_cast<int>(e2e.size()) > kMaxDetections) {
+            e2e.resize(kMaxDetections);
+        }
+        return e2e;
+    }
+
+    // 2) Raw-Head 格式：同时支持 [1, 4+nc, 8400] 与 [1, 8400, 4+nc]（动态适配 80 类 COCO 与 14 类宿舍模型）
+    bool channelsFirst = (d1 < d2);
     int numCols = channelsFirst ? d1 : d2;
-    if (numCols < 4 + kNumClasses || numBoxes <= 0) return {};
+    int numBoxes = channelsFirst ? d2 : d1;
+    int numClasses = std::min(d1, d2) - 4;
+    if (numClasses < 1 || numBoxes <= 0 || numCols < 5) return {};
+    if (outNumClasses) {
+        *outNumClasses = numClasses;
+    }
 
     std::vector<DetectionBox> candidates;
     candidates.reserve(64);
@@ -147,7 +192,7 @@ static std::vector<DetectionBox> DecodeYolo(
         float bestScore = minScore;
 
         if (channelsFirst) {
-            for (int c = 0; c < kNumClasses; ++c) {
+            for (int c = 0; c < numClasses; ++c) {
                 float s = data[(4 + c) * numBoxes + i];
                 if (s > bestScore) {
                     bestScore = s;
@@ -156,7 +201,7 @@ static std::vector<DetectionBox> DecodeYolo(
             }
         } else {
             const float* row = data + i * numCols;
-            for (int c = 0; c < kNumClasses; ++c) {
+            for (int c = 0; c < numClasses; ++c) {
                 float s = row[4 + c];
                 if (s > bestScore) {
                     bestScore = s;
@@ -240,6 +285,25 @@ void* DV_OnnxCreate(const char* modelPathUtf8, const char* acceleratorUtf8, int 
         auto outName = ctx->session->GetOutputNameAllocated(0, allocator);
         ctx->inputName = inName.get() ? inName.get() : "images";
         ctx->outputName = outName.get() ? outName.get() : "output0";
+
+        // 尝试从模型静态输出张量形状预探测类别数（动态维度模型将在首帧推理时更新）
+        try {
+            auto outTypeInfo = ctx->session->GetOutputTypeInfo(0);
+            auto tensorInfo = outTypeInfo.GetTensorTypeAndShapeInfo();
+            auto outShape = tensorInfo.GetShape();
+            if (outShape.size() == 3 && outShape[1] > 0 && outShape[2] > 0) {
+                bool isEndToEnd = (outShape[2] >= 6 && outShape[2] <= 7 && outShape[1] <= 2000);
+                if (!isEndToEnd) {
+                    int nc = static_cast<int>(std::min(outShape[1], outShape[2])) - 4;
+                    if (nc >= 1) {
+                        ctx->detectedNumClasses.store(nc);
+                    }
+                }
+            }
+        } catch (...) {
+            // 忽略动态维度查询异常
+        }
+
         ctx->queue = dispatch_queue_create("com.dormvision.ios.ort", DISPATCH_QUEUE_SERIAL);
         return ctx;
     } catch (const Ort::Exception& e) {
@@ -258,6 +322,12 @@ const char* DV_OnnxGetBackend(void* handle) {
     if (!handle) return "uninitialized";
     auto* ctx = static_cast<IosOnnxBridgeContext*>(handle);
     return ctx->backendName.c_str();
+}
+
+int DV_OnnxGetNumClasses(void* handle) {
+    if (!handle) return 0;
+    auto* ctx = static_cast<IosOnnxBridgeContext*>(handle);
+    return ctx->detectedNumClasses.load();
 }
 
 bool DV_OnnxSubmitRgba(
@@ -332,6 +402,7 @@ bool DV_OnnxSubmitRgba(
                 auto shape = info.GetShape();
                 if (shape.size() == 3) {
                     const float* outPtr = outputs[0].GetTensorData<float>();
+                    int runtimeNumClasses = 0;
                     dets = DecodeYolo(
                         outPtr,
                         static_cast<int>(shape[1]),
@@ -341,7 +412,11 @@ bool DV_OnnxSubmitRgba(
                         padY,
                         uprightW,
                         uprightH,
-                        minScore);
+                        minScore,
+                        &runtimeNumClasses);
+                    if (runtimeNumClasses >= 1) {
+                        ctx->detectedNumClasses.store(runtimeNumClasses);
+                    }
                 }
             }
 
