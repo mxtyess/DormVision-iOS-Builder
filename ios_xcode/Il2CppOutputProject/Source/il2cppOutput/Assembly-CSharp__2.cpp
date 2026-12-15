@@ -2187,119 +2187,69 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ScreenScanMeshController_SetStageVisual_
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
-	bool V_0 = false;
 	{
-		V_0 = (bool)0;
 		int32_t L_0 = ___0_stage;
-		switch (((int32_t)il2cpp_codegen_subtract((int32_t)L_0, 1)))
+		if ((((int32_t)L_0) == ((int32_t)4)))
 		{
-			case 0:
-			{
-				goto IL_002c;
-			}
-			case 1:
-			{
-				goto IL_0039;
-			}
-			case 2:
-			{
-				goto IL_0048;
-			}
-			case 3:
-			{
-				goto IL_0057;
-			}
-			case 4:
-			{
-				goto IL_0066;
-			}
-			case 5:
-			{
-				goto IL_0073;
-			}
-			case 6:
-			{
-				goto IL_0073;
-			}
-			case 7:
-			{
-				goto IL_0080;
-			}
+			goto IL_000a;
 		}
 	}
 	{
-		goto IL_008d;
+		int32_t L_1 = ___0_stage;
+		if ((((int32_t)L_1) == ((int32_t)5)))
+		{
+			goto IL_0017;
+		}
 	}
-
-IL_002c:
 	{
-		__this->____targetAlpha = (0.0f);
-		goto IL_0098;
+		goto IL_0024;
 	}
 
-IL_0039:
+IL_000a:
 	{
-		__this->____targetAlpha = (0.449999988f);
-		V_0 = (bool)1;
-		goto IL_0098;
+		__this->____targetAlpha = (0.850000024f);
+		goto IL_002f;
 	}
 
-IL_0048:
+IL_0017:
 	{
-		__this->____targetAlpha = (0.779999971f);
-		V_0 = (bool)1;
-		goto IL_0098;
+		__this->____targetAlpha = (0.25f);
+		goto IL_002f;
 	}
 
-IL_0057:
-	{
-		__this->____targetAlpha = (1.0f);
-		V_0 = (bool)1;
-		goto IL_0098;
-	}
-
-IL_0066:
-	{
-		__this->____targetAlpha = (0.349999994f);
-		goto IL_0098;
-	}
-
-IL_0073:
-	{
-		__this->____targetAlpha = (0.0f);
-		goto IL_0098;
-	}
-
-IL_0080:
-	{
-		__this->____targetAlpha = (0.280000001f);
-		goto IL_0098;
-	}
-
-IL_008d:
+IL_0024:
 	{
 		__this->____targetAlpha = (0.0f);
 	}
 
-IL_0098:
+IL_002f:
 	{
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___telemetryRoot;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = __this->___telemetryRoot;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_2;
-		L_2 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_1, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_2)
+		bool L_3;
+		L_3 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_3)
 		{
-			goto IL_00b2;
+			goto IL_0056;
 		}
 	}
 	{
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___telemetryRoot;
-		bool L_4 = V_0;
-		NullCheck(L_3);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_3, L_4, NULL);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___telemetryRoot;
+		NullCheck(L_4);
+		bool L_5;
+		L_5 = GameObject_get_activeSelf_m4F3E5240E138B66AAA080EA30759A3D0517DA368(L_4, NULL);
+		if (!L_5)
+		{
+			goto IL_0056;
+		}
+	}
+	{
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = __this->___telemetryRoot;
+		NullCheck(L_6);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_6, (bool)0, NULL);
 	}
 
-IL_00b2:
+IL_0056:
 	{
 		return;
 	}
@@ -2606,11 +2556,10 @@ IL_0032:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ScreenScanMeshController__ctor_m810DF3FDBB01A511F047401291F7A4CDCFB44E4E (ScreenScanMeshController_tA4C1D87E79F93CB665D9DC4569848E7998F173E4* __this, const RuntimeMethod* method) 
 {
 	{
-		__this->___sweepSpeed = (0.439999998f);
-		__this->___sweepStart = (-0.219999999f);
-		__this->___sweepEnd = (1.54999995f);
-		__this->___fadeSpeed = (2.4000001f);
-		__this->___parallaxStrength = (0.0120000001f);
+		__this->___sweepSpeed = (0.419999987f);
+		__this->___sweepStart = (-0.0799999982f);
+		__this->___sweepEnd = (1.32000005f);
+		__this->___fadeSpeed = (2.5999999f);
 		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E(__this, NULL);
 		return;
 	}

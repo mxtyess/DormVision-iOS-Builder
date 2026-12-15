@@ -49,9 +49,9 @@ static Il2CppTokenAdjustorThunkPair s_adjustorThunks[2] =
 };
 static const int32_t s_InvokerIndices[16] = 
 {
-	15309,
-	9854,
-	9854,
+	15313,
+	9855,
+	9855,
 	0,
 	0,
 	0,
@@ -59,12 +59,12 @@ static const int32_t s_InvokerIndices[16] =
 	0,
 	0,
 	0,
-	9854,
-	2072,
-	2084,
-	9854,
-	9854,
-	9854,
+	9855,
+	2073,
+	2085,
+	9855,
+	9855,
+	9855,
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_RealityScanner_Contracts_CodeGenModule;
 const Il2CppCodeGenModule g_RealityScanner_Contracts_CodeGenModule = 
